@@ -1,24 +1,106 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import cvAsset from "@/assets/cv.asset.json";
+import { PROFILE } from "@/lib/portfolio-data";
+import { Navbar } from "@/components/portfolio/Navbar";
+import { Hero } from "@/components/portfolio/Hero";
+import { ImpactMetrics } from "@/components/portfolio/Metrics";
+import { About } from "@/components/portfolio/About";
+import { Timeline } from "@/components/portfolio/Timeline";
+import { Company } from "@/components/portfolio/Company";
+import { Projects } from "@/components/portfolio/Projects";
+import { AgriSmart } from "@/components/portfolio/AgriSmart";
+import { Skills } from "@/components/portfolio/Skills";
+import { Experience } from "@/components/portfolio/Experience";
+import { Research } from "@/components/portfolio/Research";
+import { Achievements } from "@/components/portfolio/Achievements";
+import { Education } from "@/components/portfolio/Education";
+import { Philosophy, FutureVision } from "@/components/portfolio/Philosophy";
+import { BackToTop, Contact, Footer } from "@/components/portfolio/Contact";
+
+const TITLE = "Sangram Santosh Salgar | Founder, Computer Engineer & AI Innovator";
+const DESCRIPTION =
+  "Official portfolio of Sangram Santosh Salgar — Computer Engineer, Founder & CEO of MAHASANGRAM, AI innovator and social-impact technology entrepreneur.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      {
+        name: "keywords",
+        content:
+          "Sangram Santosh Salgar, Sangram Salgar, MAHASANGRAM, AgriSmart, AI entrepreneur, Computer Engineer, AI innovator, technology entrepreneur, social impact",
+      },
+      { name: "author", content: PROFILE.name },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "profile" },
+      { property: "og:url", content: "/" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Person",
+          name: PROFILE.name,
+          alternateName: "Sangram Salgar",
+          jobTitle: "Founder & CEO, Computer Engineer",
+          email: `mailto:${PROFILE.email}`,
+          address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
+          worksFor: {
+            "@type": "Organization",
+            name: PROFILE.company,
+            foundingDate: PROFILE.founded,
+          },
+          alumniOf: {
+            "@type": "CollegeOrUniversity",
+            name: "Smt. Kashibai Navale College of Engineering, Savitribai Phule Pune University",
+          },
+          knowsAbout: [
+            "Artificial Intelligence",
+            "AgriTech",
+            "Climate Resilience",
+            "Digital Governance",
+            "Geospatial Technology",
+            "IoT",
+          ],
+          sameAs: [PROFILE.linkedin],
+        }),
+      },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Navbar />
+      <main>
+        <Hero cvHref={cvAsset.url} />
+        <ImpactMetrics />
+        <About />
+        <Timeline />
+        <Company />
+        <Projects />
+        <AgriSmart />
+        <Skills />
+        <Experience />
+        <Research />
+        <Achievements />
+        <Education />
+        <Philosophy />
+        <FutureVision />
+        <Contact cvHref={cvAsset.url} />
+      </main>
+      <Footer cvHref={cvAsset.url} />
+      <BackToTop />
+    </>
   );
 }
