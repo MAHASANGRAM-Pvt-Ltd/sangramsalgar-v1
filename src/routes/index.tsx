@@ -83,7 +83,7 @@ function Index() {
     <>
       <Navbar />
       <main>
-        <Hero />
+        <Hero cvHref={cvAsset.url} />
         <ImpactMetrics />
         <About />
         <Timeline />

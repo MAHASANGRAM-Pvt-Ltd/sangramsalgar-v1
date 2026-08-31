@@ -73,7 +73,7 @@ function NetworkVisual() {
   );
 }
 
-export function Hero() {
+export function Hero({ cvHref }: { cvHref: string }) {
   return (
     <div id="top" className="relative isolate overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
       <div aria-hidden className="grid-lines absolute inset-0 -z-20" />
@@ -111,7 +111,7 @@ export function Hero() {
               <ActionLink href="#contact" variant="ghost">
                 Let's Collaborate
               </ActionLink>
-              <ActionLink href="#experience" variant="quiet">
+              <ActionLink href={cvHref} variant="quiet" external>
                 Download CV
               </ActionLink>
             </div>
