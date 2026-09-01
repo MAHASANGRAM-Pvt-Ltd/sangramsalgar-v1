@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { PROFILE } from "@/lib/portfolio-data";
 import { ActionLink, Reveal, Section } from "./primitives";
 
@@ -41,6 +42,18 @@ export function Footer({ cvHref }: { cvHref: string }) {
           <p className="mt-1 text-xs text-muted-foreground">{PROFILE.company}</p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap items-start gap-x-6 gap-y-2 text-xs md:justify-end">
+          <Link to="/about" className="hover:text-accent">
+            About
+          </Link>
+          <Link to="/projects" className="hover:text-accent">
+            Projects
+          </Link>
+          <Link to="/experience" className="hover:text-accent">
+            Experience
+          </Link>
+          <Link to="/contact" className="hover:text-accent">
+            Contact
+          </Link>
           <a href={PROFILE.linkedin} target="_blank" rel="noreferrer noopener" className="hover:text-accent">
             LinkedIn
           </a>
