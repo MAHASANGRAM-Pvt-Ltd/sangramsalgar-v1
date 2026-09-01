@@ -1,0 +1,44 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { PageShell } from "@/components/portfolio/PageShell";
+import { Contact } from "@/components/portfolio/Contact";
+import { Collaborate } from "@/components/portfolio/Collaborate";
+import { Faq } from "@/components/portfolio/Faq";
+import cvAsset from "@/assets/cv.asset.json";
+
+const TITLE = "Contact Sangram Santosh Salgar | MAHASANGRAM";
+const DESCRIPTION =
+  "Contact Sangram Santosh Salgar — collaborations, research partnerships, pilots, mentorship and media. Email and LinkedIn for MAHASANGRAM's Founder & CEO.";
+
+export const Route = createFileRoute("/contact")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "/contact" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
+    ],
+    links: [{ rel: "canonical", href: "/contact" }],
+  }),
+  component: ContactPage,
+});
+
+function ContactPage() {
+  return (
+    <PageShell
+      eyebrow="Contact"
+      title="Let's Start a Conversation."
+      lead="Open to research, pilots, mentorship, speaking and media. Email is the fastest channel."
+    >
+      <Collaborate />
+      <Faq />
+      <div className="-mt-20 md:-mt-28">
+        <Contact cvHref={cvAsset.url} />
+      </div>
+    </PageShell>
+  );
+}
