@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { NAV, PROFILE } from "@/lib/portfolio-data";
 
-export function Navbar() {
+export function Navbar({ base = "" }: { base?: string }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
@@ -36,7 +36,7 @@ export function Navbar() {
       }`}
     >
       <nav aria-label="Primary" className="shell flex h-16 items-center justify-between gap-4 md:h-18">
-        <a href="#top" className="font-display text-sm font-bold tracking-[0.28em]">
+        <a href={base ? base : "#top"} className="font-display text-sm font-bold tracking-[0.28em]">
           SANGRAM
         </a>
 
@@ -44,7 +44,7 @@ export function Navbar() {
           {NAV.map((item) => (
             <li key={item.id}>
               <a
-                href={`#${item.id}`}
+                href={`${base}#${item.id}`}
                 aria-current={active === item.id ? "true" : undefined}
                 className={`relative rounded-full px-3 py-2 text-[0.8rem] font-medium transition-colors ${
                   active === item.id ? "text-accent" : "text-muted-foreground hover:text-foreground"
@@ -61,7 +61,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <a
-            href="#contact"
+            href={`${base}#contact`}
             className="hidden rounded-full bg-accent px-4 py-2 text-xs font-semibold text-accent-foreground transition-all hover:brightness-110 sm:inline-flex"
           >
             Let's Connect
@@ -95,7 +95,7 @@ export function Navbar() {
           {NAV.map((item) => (
             <li key={item.id}>
               <a
-                href={`#${item.id}`}
+                href={`${base}#${item.id}`}
                 onClick={() => setOpen(false)}
                 className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-surface hover:text-foreground"
               >
