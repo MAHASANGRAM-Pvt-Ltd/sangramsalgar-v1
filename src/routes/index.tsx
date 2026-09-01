@@ -16,6 +16,9 @@ import { Research } from "@/components/portfolio/Research";
 import { Achievements } from "@/components/portfolio/Achievements";
 import { Education } from "@/components/portfolio/Education";
 import { Philosophy, FutureVision } from "@/components/portfolio/Philosophy";
+import { MediaRecognition } from "@/components/portfolio/MediaRecognition";
+import { Collaborate } from "@/components/portfolio/Collaborate";
+import { Faq } from "@/components/portfolio/Faq";
 import { BackToTop, Contact, Footer } from "@/components/portfolio/Contact";
 
 const TITLE = "Sangram Santosh Salgar | Founder, Computer Engineer & AI Innovator";
@@ -94,9 +97,12 @@ function Index() {
         <Experience />
         <Research />
         <Achievements />
+        <MediaRecognition />
         <Education />
         <Philosophy />
         <FutureVision />
+        <Collaborate />
+        <Faq />
         <Contact cvHref={cvAsset.url} />
       </main>
       <Footer cvHref={cvAsset.url} />

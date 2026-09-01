@@ -25,6 +25,8 @@ export const NAV = [
   { id: "experience", label: "Experience" },
   { id: "research", label: "Research" },
   { id: "achievements", label: "Achievements" },
+  { id: "media", label: "Media" },
+  { id: "collaborate", label: "Collaborate" },
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ] as const;
