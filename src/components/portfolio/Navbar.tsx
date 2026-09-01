@@ -61,7 +61,7 @@ export function Navbar({ base = "" }: { base?: string }) {
 
         <div className="flex items-center gap-2">
           <a
-            href="#contact"
+            href={`${base}#contact`}
             className="hidden rounded-full bg-accent px-4 py-2 text-xs font-semibold text-accent-foreground transition-all hover:brightness-110 sm:inline-flex"
           >
             Let's Connect
