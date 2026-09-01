@@ -398,3 +398,76 @@ export const VISION = [
   { title: "Responsible AI", detail: "Safety, multilingual fairness and evidence-driven deployment." },
   { title: "Inclusive digital ecosystems", detail: "Access as a design requirement, not an afterthought." },
 ] as const;
+
+export const COLLABORATE_AREAS = [
+  {
+    title: "Research partnerships",
+    detail: "Joint work on AI for agriculture, climate resilience, multilingual systems and responsible AI.",
+  },
+  {
+    title: "Government & institutions",
+    detail: "Advisory and pilots for digital governance, civic technology and public-interest AI deployments.",
+  },
+  {
+    title: "Pilots & field programs",
+    detail: "Structured pilots for AgriSmart and climate initiatives with farmer groups, FPOs and NGOs.",
+  },
+  {
+    title: "Student & youth mentorship",
+    detail: "Guidance for students entering AI, geospatial technology and social-impact entrepreneurship.",
+  },
+  {
+    title: "Speaking & knowledge sharing",
+    detail: "Talks and workshops on applied AI, AgriTech, rural technology and youth-led innovation.",
+  },
+  {
+    title: "Media & press",
+    detail: "Interviews and features on technology for development, and the story behind MAHASANGRAM.",
+  },
+] as const;
+
+export const MEDIA_MENTIONS = [
+  {
+    outlet: "IndiaAI (Government of India)",
+    year: "2024",
+    detail: "Research on AI-powered content moderation for responsible digital ecosystems published on India's national AI platform.",
+  },
+  {
+    outlet: "World Food India",
+    year: "2024",
+    detail: "FoodBank recognised at the national food-processing event hosted by the Ministry of Food Processing Industries.",
+  },
+  {
+    outlet: "Global Youth Parliament, Nepal",
+    year: "2021–2024",
+    detail: "Global Youth Leadership Award across three editions for youth-led social impact work.",
+  },
+  {
+    outlet: "OpenAI Developer Forum",
+    year: "Ongoing",
+    detail: "Active contributor to technical discussions in the global AI developer community.",
+  },
+] as const;
+
+export const FAQ = [
+  {
+    q: "What is MAHASANGRAM PRIVATE LIMITED?",
+    a: "A technology company I founded in 2019, building AI-driven initiatives across agriculture, climate resilience, food systems and digital governance — including AgriSmart, FoodBank and SmartVillages.",
+  },
+  {
+    q: "What is the current status of AgriSmart?",
+    a: "AgriSmart is in active development. It has been selected for BIRAC's National Bio-Entrepreneurship Programme and onboarded to the IBM Cloud Startup Programme and Google Cloud for Startups.",
+  },
+  {
+    q: "Are you open to collaborations?",
+    a: "Yes — research partnerships, institutional pilots, mentorship and speaking. The fastest way to start is an email with context and a clear ask.",
+  },
+  {
+    q: "Do you work with government and public institutions?",
+    a: "Yes. I have worked with the National Human Rights Commission, Pune Municipal Corporation, UN Volunteers/UNDP and national programmes under MyGov and IndiaAI.",
+  },
+  {
+    q: "How should I contact you?",
+    a: "Email is best: sangramsalgar1409@gmail.com. LinkedIn works as well for professional introductions.",
+  },
+] as const;
