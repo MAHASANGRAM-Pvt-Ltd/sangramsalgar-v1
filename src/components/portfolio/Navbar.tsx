@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { NAV, PROFILE } from "@/lib/portfolio-data";
 
-export function Navbar() {
+export function Navbar({ base = "" }: { base?: string }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
