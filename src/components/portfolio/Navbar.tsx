@@ -36,7 +36,7 @@ export function Navbar({ base = "" }: { base?: string }) {
       }`}
     >
       <nav aria-label="Primary" className="shell flex h-16 items-center justify-between gap-4 md:h-18">
-        <a href="#top" className="font-display text-sm font-bold tracking-[0.28em]">
+        <a href={base ? base : "#top"} className="font-display text-sm font-bold tracking-[0.28em]">
           SANGRAM
         </a>
 
