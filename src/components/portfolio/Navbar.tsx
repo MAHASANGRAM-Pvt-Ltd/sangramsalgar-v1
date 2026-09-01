@@ -44,7 +44,7 @@ export function Navbar({ base = "" }: { base?: string }) {
           {NAV.map((item) => (
             <li key={item.id}>
               <a
-                href={`#${item.id}`}
+                href={`${base}#${item.id}`}
                 aria-current={active === item.id ? "true" : undefined}
                 className={`relative rounded-full px-3 py-2 text-[0.8rem] font-medium transition-colors ${
                   active === item.id ? "text-accent" : "text-muted-foreground hover:text-foreground"
@@ -95,7 +95,7 @@ export function Navbar({ base = "" }: { base?: string }) {
           {NAV.map((item) => (
             <li key={item.id}>
               <a
-                href={`#${item.id}`}
+                href={`${base}#${item.id}`}
                 onClick={() => setOpen(false)}
                 className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-surface hover:text-foreground"
               >
