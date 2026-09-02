@@ -1,32 +1,30 @@
 import { useEffect, useState } from "react";
-import { NAV, PROFILE } from "@/lib/portfolio-data";
+import { Link } from "@tanstack/react-router";
+import { PROFILE } from "@/lib/portfolio-data";
+import { ThemeSwitcher } from "./ThemeSwitcher";
 
-export function Navbar({ base = "" }: { base?: string }) {
+const PAGES = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/projects", label: "Projects" },
+  { to: "/experience", label: "Experience" },
+  { to: "/contact", label: "Contact" },
+] as const;
+
+export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState<string>("");
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const sections = NAV.map((n) => document.getElementById(n.id)).filter(Boolean) as HTMLElement[];
-    if (!sections.length) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.2, 0.6] },
-    );
-    sections.forEach((s) => io.observe(s));
-    return () => io.disconnect();
   }, []);
 
   return (
@@ -36,36 +34,32 @@ export function Navbar({ base = "" }: { base?: string }) {
       }`}
     >
       <nav aria-label="Primary" className="shell flex h-16 items-center justify-between gap-4 md:h-18">
-        <a href={base ? base : "#top"} className="font-display text-sm font-bold tracking-[0.28em]">
+        <Link to="/" className="font-display text-sm font-bold tracking-[0.28em]">
           SANGRAM
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
-          {NAV.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`${base}#${item.id}`}
-                aria-current={active === item.id ? "true" : undefined}
-                className={`relative rounded-full px-3 py-2 text-[0.8rem] font-medium transition-colors ${
-                  active === item.id ? "text-accent" : "text-muted-foreground hover:text-foreground"
-                }`}
+          {PAGES.map((item) => (
+            <li key={item.to}>
+              <Link
+                to={item.to}
+                activeOptions={{ exact: item.to === "/" }}
+                className="relative rounded-full px-3 py-2 text-[0.8rem] font-medium text-muted-foreground transition-colors hover:text-foreground [&.active]:text-accent"
               >
                 {item.label}
-                {active === item.id ? (
-                  <span aria-hidden className="absolute inset-x-3 -bottom-0.5 h-px bg-accent" />
-                ) : null}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-2">
-          <a
-            href={`${base}#contact`}
+          <ThemeSwitcher />
+          <Link
+            to="/contact"
             className="hidden rounded-full bg-accent px-4 py-2 text-xs font-semibold text-accent-foreground transition-all hover:brightness-110 sm:inline-flex"
           >
             Let's Connect
-          </a>
+          </Link>
           <button
             type="button"
             aria-expanded={open}
@@ -86,21 +80,24 @@ export function Navbar({ base = "" }: { base?: string }) {
         </div>
       </nav>
 
-      <div
-        id="mobile-nav"
-        hidden={!open}
-        className="border-t border-border bg-background/95 backdrop-blur-xl lg:hidden"
-      >
+      <div aria-hidden className="h-px w-full bg-transparent">
+        <div
+          className="h-px origin-left bg-accent transition-transform duration-150"
+          style={{ transform: `scaleX(${progress})` }}
+        />
+      </div>
+
+      <div id="mobile-nav" hidden={!open} className="border-t border-border bg-background/95 backdrop-blur-xl lg:hidden">
         <ul className="shell grid gap-1 py-4">
-          {NAV.map((item) => (
-            <li key={item.id}>
-              <a
-                href={`${base}#${item.id}`}
+          {PAGES.map((item) => (
+            <li key={item.to}>
+              <Link
+                to={item.to}
                 onClick={() => setOpen(false)}
-                className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-surface hover:text-foreground"
+                className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-surface hover:text-foreground [&.active]:text-accent"
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
           <li>

@@ -5,21 +5,9 @@ import { PROFILE } from "@/lib/portfolio-data";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { Hero } from "@/components/portfolio/Hero";
 import { ImpactMetrics } from "@/components/portfolio/Metrics";
-import { About } from "@/components/portfolio/About";
-import { Timeline } from "@/components/portfolio/Timeline";
-import { Company } from "@/components/portfolio/Company";
-import { Projects } from "@/components/portfolio/Projects";
-import { AgriSmart } from "@/components/portfolio/AgriSmart";
-import { Skills } from "@/components/portfolio/Skills";
-import { Experience } from "@/components/portfolio/Experience";
-import { Research } from "@/components/portfolio/Research";
-import { Achievements } from "@/components/portfolio/Achievements";
-import { Education } from "@/components/portfolio/Education";
-import { Philosophy, FutureVision } from "@/components/portfolio/Philosophy";
-import { MediaRecognition } from "@/components/portfolio/MediaRecognition";
-import { Collaborate } from "@/components/portfolio/Collaborate";
-import { Faq } from "@/components/portfolio/Faq";
+import { HomeHighlights } from "@/components/portfolio/HomeHighlights";
 import { BackToTop, Contact, Footer } from "@/components/portfolio/Contact";
+
 
 const TITLE = "Sangram Santosh Salgar | Founder, Computer Engineer & AI Innovator";
 const DESCRIPTION =
@@ -85,24 +73,10 @@ function Index() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="page-enter">
         <Hero cvHref={cvAsset.url} />
         <ImpactMetrics />
-        <About />
-        <Timeline />
-        <Company />
-        <Projects />
-        <AgriSmart />
-        <Skills />
-        <Experience />
-        <Research />
-        <Achievements />
-        <MediaRecognition />
-        <Education />
-        <Philosophy />
-        <FutureVision />
-        <Collaborate />
-        <Faq />
+        <HomeHighlights />
         <Contact cvHref={cvAsset.url} />
       </main>
       <Footer cvHref={cvAsset.url} />
@@ -110,3 +84,4 @@ function Index() {
     </>
   );
 }
+
