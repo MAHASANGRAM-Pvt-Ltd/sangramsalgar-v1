@@ -85,24 +85,10 @@ function Index() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="page-enter">
         <Hero cvHref={cvAsset.url} />
         <ImpactMetrics />
-        <About />
-        <Timeline />
-        <Company />
-        <Projects />
-        <AgriSmart />
-        <Skills />
-        <Experience />
-        <Research />
-        <Achievements />
-        <MediaRecognition />
-        <Education />
-        <Philosophy />
-        <FutureVision />
-        <Collaborate />
-        <Faq />
+        <HomeHighlights />
         <Contact cvHref={cvAsset.url} />
       </main>
       <Footer cvHref={cvAsset.url} />
@@ -110,3 +96,4 @@ function Index() {
     </>
   );
 }
+
