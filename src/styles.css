@@ -267,3 +267,166 @@
   stroke-dasharray: 4 8;
   animation: dash-flow 6s linear infinite;
 }
+
+/* ---------- themes (data-theme on <html>) ---------- */
+
+[data-theme="azure"] {
+  --background: oklch(0.15 0.02 255);
+  --surface: oklch(0.195 0.025 255);
+  --surface-2: oklch(0.235 0.03 255);
+  --card: oklch(0.195 0.025 255);
+  --popover: oklch(0.205 0.025 255);
+  --primary: oklch(0.78 0.13 220);
+  --primary-foreground: oklch(0.16 0.03 240);
+  --accent: oklch(0.78 0.13 220);
+  --accent-foreground: oklch(0.16 0.03 240);
+  --accent-soft: oklch(0.78 0.13 220 / 14%);
+  --secondary: oklch(0.25 0.03 255);
+  --muted: oklch(0.24 0.03 255);
+  --muted-foreground: oklch(0.72 0.02 250);
+  --ring: oklch(0.78 0.13 220 / 55%);
+  --inverse: oklch(0.965 0.008 250);
+  --inverse-foreground: oklch(0.18 0.02 255);
+}
+
+[data-theme="forest"] {
+  --background: oklch(0.15 0.02 160);
+  --surface: oklch(0.192 0.024 160);
+  --surface-2: oklch(0.232 0.028 160);
+  --card: oklch(0.192 0.024 160);
+  --popover: oklch(0.202 0.024 160);
+  --primary: oklch(0.8 0.16 145);
+  --primary-foreground: oklch(0.16 0.04 150);
+  --accent: oklch(0.8 0.16 145);
+  --accent-foreground: oklch(0.16 0.04 150);
+  --accent-soft: oklch(0.8 0.16 145 / 14%);
+  --secondary: oklch(0.25 0.028 160);
+  --muted: oklch(0.24 0.028 160);
+  --muted-foreground: oklch(0.72 0.02 160);
+  --ring: oklch(0.8 0.16 145 / 55%);
+  --inverse: oklch(0.965 0.01 150);
+  --inverse-foreground: oklch(0.18 0.02 160);
+}
+
+[data-theme="violet"] {
+  --background: oklch(0.14 0.015 300);
+  --surface: oklch(0.19 0.022 300);
+  --surface-2: oklch(0.23 0.028 300);
+  --card: oklch(0.19 0.022 300);
+  --popover: oklch(0.2 0.022 300);
+  --primary: oklch(0.72 0.16 300);
+  --primary-foreground: oklch(0.98 0.01 300);
+  --accent: oklch(0.72 0.16 300);
+  --accent-foreground: oklch(0.98 0.01 300);
+  --accent-soft: oklch(0.72 0.16 300 / 16%);
+  --secondary: oklch(0.25 0.026 300);
+  --muted: oklch(0.24 0.026 300);
+  --muted-foreground: oklch(0.73 0.018 300);
+  --ring: oklch(0.72 0.16 300 / 55%);
+  --inverse: oklch(0.965 0.008 300);
+  --inverse-foreground: oklch(0.18 0.02 300);
+}
+
+[data-theme="ivory"] {
+  --background: oklch(0.985 0.004 85);
+  --foreground: oklch(0.19 0.008 265);
+  --surface: oklch(0.965 0.006 85);
+  --surface-2: oklch(0.94 0.008 85);
+  --card: oklch(0.975 0.005 85);
+  --card-foreground: oklch(0.19 0.008 265);
+  --popover: oklch(0.99 0.004 85);
+  --popover-foreground: oklch(0.19 0.008 265);
+  --primary: oklch(0.55 0.14 45);
+  --primary-foreground: oklch(0.99 0.005 85);
+  --accent: oklch(0.55 0.14 45);
+  --accent-foreground: oklch(0.99 0.005 85);
+  --accent-soft: oklch(0.55 0.14 45 / 12%);
+  --secondary: oklch(0.93 0.008 85);
+  --secondary-foreground: oklch(0.22 0.008 265);
+  --muted: oklch(0.93 0.008 85);
+  --muted-foreground: oklch(0.46 0.01 265);
+  --border: oklch(0.2 0.01 265 / 12%);
+  --border-strong: oklch(0.2 0.01 265 / 22%);
+  --input: oklch(0.2 0.01 265 / 18%);
+  --ring: oklch(0.55 0.14 45 / 45%);
+  --inverse: oklch(0.19 0.008 265);
+  --inverse-foreground: oklch(0.97 0.004 85);
+  --shadow-elegant: 0 24px 60px -34px oklch(0.2 0.02 265 / 30%);
+}
+
+[data-theme="ivory"] .grid-lines {
+  background-image:
+    linear-gradient(to right, oklch(0.2 0.01 265 / 6%) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.2 0.01 265 / 6%) 1px, transparent 1px);
+}
+
+/* ---------- motion ---------- */
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility page-enter {
+  animation: fade-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@utility spin-slow {
+  animation: spin-slow 26s linear infinite;
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  60%,
+  100% {
+    transform: translateX(160%);
+  }
+}
+
+@utility sheen {
+  animation: sheen 3.6s ease-in-out infinite;
+}
+
+@utility underline-grow {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  &:hover::after {
+    transform: scaleX(1);
+  }
+}
