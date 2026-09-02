@@ -1,74 +1,64 @@
 import { PROFILE } from "@/lib/portfolio-data";
+import { PORTRAIT_ALT, PORTRAIT_URL } from "@/lib/portrait";
 import { ActionLink, Reveal } from "./primitives";
 
-const NODES = ["AI", "Agriculture", "Climate", "Governance", "Society"];
+const ORBIT = ["AI", "Agriculture", "Climate", "Governance"];
 
-function NetworkVisual() {
+function PortraitCard() {
   return (
-    <div className="relative isolate mx-auto w-full max-w-md">
-      <div aria-hidden className="accent-glow absolute -inset-16 -z-10 opacity-70" />
-      <div className="panel float-soft relative overflow-hidden p-6">
-        <p className="eyebrow">Working system</p>
-        <svg viewBox="0 0 320 260" className="mt-4 w-full" role="img" aria-label="Network connecting AI, agriculture, climate, governance and society">
-          <defs>
-            <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="oklch(0.82 0.135 85)" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="oklch(0.82 0.135 85)" stopOpacity="0.1" />
-            </linearGradient>
-          </defs>
-          {[
-            [160, 34, 60, 116],
-            [160, 34, 260, 116],
-            [60, 116, 160, 200],
-            [260, 116, 160, 200],
-            [160, 34, 160, 200],
-          ].map(([x1, y1, x2, y2], i) => (
-            <line
-              key={i}
-              x1={x1}
-              y1={y1}
-              x2={x2}
-              y2={y2}
-              stroke="url(#edge)"
-              strokeWidth="1.5"
-              className="dash-flow"
-              style={{ animationDelay: `${i * 0.4}s` }}
+    <div className="relative isolate mx-auto w-full max-w-sm">
+      <div aria-hidden className="accent-glow absolute -inset-16 -z-10 opacity-80" />
+      <div
+        aria-hidden
+        className="spin-slow absolute -inset-6 -z-10 rounded-[2.5rem] border border-dashed border-border-strong opacity-60"
+      />
+
+      <div className="panel float-soft relative overflow-hidden rounded-[2rem] p-3">
+        <div className="relative aspect-4/5 overflow-hidden rounded-[1.5rem] bg-surface-2">
+          {PORTRAIT_URL ? (
+            <img
+              src={PORTRAIT_URL}
+              alt={PORTRAIT_ALT}
+              width={640}
+              height={800}
+              loading="eager"
+              className="size-full object-cover transition-transform duration-700 hover:scale-[1.03]"
             />
-          ))}
-          {[
-            [160, 34, NODES[0]],
-            [60, 116, NODES[1]],
-            [260, 116, NODES[2]],
-            [160, 200, NODES[3]],
-          ].map(([cx, cy, label], i) => (
-            <g key={label as string}>
-              <circle cx={cx as number} cy={cy as number} r="5" fill="oklch(0.82 0.135 85)" />
-              <circle
-                cx={cx as number}
-                cy={cy as number}
-                r="13"
-                fill="none"
-                stroke="oklch(0.82 0.135 85)"
-                strokeOpacity="0.25"
-                style={{ animation: `float-soft ${5 + i}s ease-in-out infinite` }}
-              />
-              <text
-                x={cx as number}
-                y={(cy as number) + 30}
-                textAnchor="middle"
-                fontSize="11"
-                fill="currentColor"
-                className="fill-muted-foreground font-medium"
-              >
-                {label as string}
-              </text>
-            </g>
-          ))}
-          <text x="160" y="248" textAnchor="middle" fontSize="11" className="fill-muted-foreground">
-            {NODES[4]}
-          </text>
-        </svg>
+          ) : (
+            <div className="flex size-full flex-col items-center justify-center gap-3">
+              <span className="font-display text-5xl font-bold tracking-tight text-accent">SS</span>
+              <span className="eyebrow text-center">Portrait pending</span>
+            </div>
+          )}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 rotate-12 bg-linear-to-r from-transparent via-foreground/10 to-transparent sheen"
+          />
+        </div>
+
+        <div className="flex items-center justify-between gap-3 px-3 py-3.5">
+          <div className="min-w-0">
+            <p className="font-display truncate text-sm font-semibold">{PROFILE.name}</p>
+            <p className="truncate text-[0.7rem] text-muted-foreground">{PROFILE.company}</p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent-soft px-2.5 py-1 text-[0.65rem] font-semibold text-accent">
+            <span aria-hidden className="size-1.5 animate-pulse rounded-full bg-accent" />
+            Open to collaborate
+          </span>
+        </div>
       </div>
+
+      <ul className="mt-4 flex flex-wrap justify-center gap-2">
+        {ORBIT.map((tag, i) => (
+          <li
+            key={tag}
+            className="rounded-full border border-border px-2.5 py-1 text-[0.68rem] text-muted-foreground"
+            style={{ animation: `float-soft ${6 + i}s ease-in-out infinite` }}
+          >
+            {tag}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -79,7 +69,7 @@ export function Hero({ cvHref }: { cvHref: string }) {
       <div aria-hidden className="grid-lines absolute inset-0 -z-20" />
       <div aria-hidden className="accent-glow absolute inset-x-0 top-0 -z-10 h-[36rem]" />
 
-      <div className="shell grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+      <div className="shell grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <Reveal>
             <p className="eyebrow">
@@ -107,8 +97,8 @@ export function Hero({ cvHref }: { cvHref: string }) {
 
           <Reveal delay={280}>
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <ActionLink href="#projects">Explore My Work</ActionLink>
-              <ActionLink href="#contact" variant="ghost">
+              <ActionLink href="/projects">Explore My Work</ActionLink>
+              <ActionLink href="/contact" variant="ghost">
                 Let's Collaborate
               </ActionLink>
               <ActionLink href={cvHref} variant="quiet" external>
@@ -119,7 +109,7 @@ export function Hero({ cvHref }: { cvHref: string }) {
         </div>
 
         <Reveal delay={200}>
-          <NetworkVisual />
+          <PortraitCard />
         </Reveal>
       </div>
     </div>
