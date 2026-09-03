@@ -21,6 +21,16 @@ export type GalleryPhoto = {
   orientation?: "landscape" | "portrait";
 };
 
-export const GALLERY: readonly GalleryPhoto[] = [];
+export const GALLERY: readonly GalleryPhoto[] = [
+  {
+    src: portraitAsset.url,
+    alt: "Sangram Santosh Salgar at his desk as Founder & CEO of MAHASANGRAM",
+    caption: "Founder & CEO, MAHASANGRAM — office portrait",
+    year: "2026",
+    track: "Civic & public service",
+    orientation: "landscape",
+  },
+];
+
 
 export const GALLERY_TRACKS = ["AgriSmart", "Civic & public service", "Recognition"] as const;
