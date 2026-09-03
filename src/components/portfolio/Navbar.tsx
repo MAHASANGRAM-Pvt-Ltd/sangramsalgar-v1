@@ -34,8 +34,11 @@ export function Navbar() {
       }`}
     >
       <nav aria-label="Primary" className="shell flex h-16 items-center justify-between gap-4 md:h-18">
-        <Link to="/" className="font-display text-sm font-bold tracking-[0.28em]">
-          SANGRAM
+        <Link
+          to="/"
+          className="font-display underline-grow text-[0.72rem] font-bold tracking-[0.24em] whitespace-nowrap transition-colors hover:text-accent sm:text-sm sm:tracking-[0.28em]"
+        >
+          SANGRAM SALGAR
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
@@ -44,7 +47,7 @@ export function Navbar() {
               <Link
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
-                className="relative rounded-full px-3 py-2 text-[0.8rem] font-medium text-muted-foreground transition-colors hover:text-foreground [&.active]:text-accent"
+                className="relative rounded-full px-3 py-2 text-[0.8rem] font-medium text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-surface hover:text-foreground [&.active]:text-accent"
               >
                 {item.label}
               </Link>
