@@ -196,13 +196,27 @@
 @utility text-gradient {
   background: linear-gradient(
     100deg,
-    var(--color-foreground) 30%,
-    color-mix(in oklab, var(--accent) 80%, white) 100%
+    var(--color-foreground) 20%,
+    color-mix(in oklab, var(--accent) 80%, white) 50%,
+    var(--color-foreground) 80%
   );
+  background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: text-sweep 9s ease-in-out infinite;
 }
+
+@keyframes text-sweep {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
 
 @utility grid-lines {
   background-image:
