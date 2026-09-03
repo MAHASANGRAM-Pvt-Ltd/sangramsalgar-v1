@@ -1,3 +1,4 @@
+import portraitAsset from "@/assets/sangram-portrait.png.asset.json";
 /**
  * Real photographs from AgriSmart fieldwork, civic-technology work and awards.
  *
