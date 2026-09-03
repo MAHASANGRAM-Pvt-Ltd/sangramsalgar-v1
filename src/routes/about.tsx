@@ -4,6 +4,7 @@ import { About } from "@/components/portfolio/About";
 import { Timeline } from "@/components/portfolio/Timeline";
 import { Education } from "@/components/portfolio/Education";
 import { Philosophy } from "@/components/portfolio/Philosophy";
+import { Gallery } from "@/components/portfolio/Gallery";
 
 const TITLE = "About Sangram Santosh Salgar | Computer Engineer & AI Innovator";
 const DESCRIPTION =
@@ -36,6 +37,7 @@ function AboutPage() {
     >
       <About />
       <Timeline />
+      <Gallery />
       <Education />
       <Philosophy />
     </PageShell>
