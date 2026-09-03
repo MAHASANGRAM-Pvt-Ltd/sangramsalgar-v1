@@ -1,7 +1,7 @@
+import portraitAsset from "@/assets/sangram-portrait.png.asset.json";
+
 /**
- * Professional portrait for the hero.
- * Drop the photo in and point this at it (e.g. an uploaded CDN asset URL);
- * while it is null the hero renders a monogram frame instead of a fake photo.
+ * Professional portrait for the hero (uploaded by Sangram, served from CDN).
  */
-export const PORTRAIT_URL: string | null = null;
+export const PORTRAIT_URL: string | null = portraitAsset.url;
 export const PORTRAIT_ALT = "Sangram Santosh Salgar, Founder & CEO of MAHASANGRAM";
