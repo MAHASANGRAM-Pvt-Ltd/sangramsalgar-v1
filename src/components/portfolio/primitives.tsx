@@ -64,7 +64,12 @@ export function SectionHeading({
   return (
     <Reveal className="max-w-3xl">
       <p className={light ? "eyebrow opacity-70" : "eyebrow"}>{eyebrow}</p>
-      <h2 className="mt-3 text-3xl leading-tight font-semibold sm:text-4xl md:text-[2.75rem]">{title}</h2>
+      <h2
+        className={`mt-3 text-3xl leading-tight font-semibold sm:text-4xl md:text-[2.75rem] ${light ? "" : "text-gradient"}`}
+      >
+        {title}
+      </h2>
+      <span aria-hidden className="rule-grow mt-5 block h-px w-24 bg-accent/70" />
       {lead ? (
         <p className={`mt-4 text-base leading-relaxed ${light ? "opacity-80" : "text-muted-foreground"}`}>{lead}</p>
       ) : null}
@@ -96,7 +101,7 @@ export function Section({
 export function Chip({ children, active = false }: { children: ReactNode; active?: boolean }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium tracking-wide ${
+      className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium tracking-wide transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:text-accent ${
         active ? "border-accent/50 bg-accent-soft text-accent" : "border-border text-muted-foreground"
       }`}
     >
@@ -161,7 +166,7 @@ export function Counter({
 }
 
 const base =
-  "group relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 focus-visible:outline-2";
+  "group relative isolate overflow-hidden inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300 focus-visible:outline-2";
 
 export function ActionLink({
   href,
@@ -186,6 +191,10 @@ export function ActionLink({
       className={`${base} ${styles}`}
       {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
     >
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-y-0 -left-1/3 -z-10 w-1/3 rotate-12 bg-linear-to-r from-transparent via-foreground/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-hover:sheen"
+      />
       {children}
       <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
         →
