@@ -19,8 +19,8 @@ export function PageShell({
     <>
       <Navbar />
       <main className="page-enter relative isolate overflow-hidden pt-28 md:pt-36">
-        <div aria-hidden className="grid-lines absolute inset-0 -z-20" />
-        <div aria-hidden className="accent-glow absolute inset-x-0 top-0 -z-10 h-96" />
+        <div aria-hidden className="grid-lines grid-drift absolute inset-0 -z-20" />
+        <div aria-hidden className="accent-glow glow-pulse absolute inset-x-0 top-0 -z-10 h-96" />
 
         <header className="shell max-w-3xl pb-4">
           <Reveal>

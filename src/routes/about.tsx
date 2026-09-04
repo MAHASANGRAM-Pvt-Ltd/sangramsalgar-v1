@@ -18,12 +18,22 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "profile" },
-      { property: "og:url", content: "/about" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: "https://sangramsalgar.lovable.app/about" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
     ],
-    links: [{ rel: "canonical", href: "/about" }],
+    links: [{ rel: "canonical", href: "https://sangramsalgar.lovable.app/about" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sangramsalgar.lovable.app/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://sangramsalgar.lovable.app/about"}]}),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({"@context": "https://schema.org", "@type": "ProfilePage", "name": "About Sangram Santosh Salgar", "url": "https://sangramsalgar.lovable.app/about", "mainEntity": {"@type": "Person", "name": "Sangram Santosh Salgar", "jobTitle": "Founder & CEO, Computer Engineer", "url": "https://sangramsalgar.lovable.app/"}}),
+      },
+    ],
   }),
   component: AboutPage,
 });

@@ -7,7 +7,7 @@ const ORBIT = ["AI", "Agriculture", "Climate", "Governance"];
 function PortraitCard() {
   return (
     <div className="relative isolate mx-auto w-full max-w-sm">
-      <div aria-hidden className="accent-glow absolute -inset-16 -z-10 opacity-80" />
+      <div aria-hidden className="accent-glow glow-pulse absolute -inset-16 -z-10 opacity-80" />
       <div
         aria-hidden
         className="spin-slow absolute -inset-6 -z-10 rounded-[2.5rem] border border-dashed border-border-strong opacity-60"
@@ -66,8 +66,8 @@ function PortraitCard() {
 export function Hero({ cvHref }: { cvHref: string }) {
   return (
     <div id="top" className="relative isolate overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
-      <div aria-hidden className="grid-lines absolute inset-0 -z-20" />
-      <div aria-hidden className="accent-glow absolute inset-x-0 top-0 -z-10 h-[36rem]" />
+      <div aria-hidden className="grid-lines grid-drift absolute inset-0 -z-20" />
+      <div aria-hidden className="accent-glow glow-pulse absolute inset-x-0 top-0 -z-10 h-[36rem]" />
 
       <div className="shell grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
         <div>

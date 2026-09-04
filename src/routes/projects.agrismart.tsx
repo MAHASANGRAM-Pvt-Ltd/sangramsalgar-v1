@@ -14,12 +14,22 @@ export const Route = createFileRoute("/projects/agrismart")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: "/projects/agrismart" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:url", content: "https://sangramsalgar.lovable.app/projects/agrismart" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
     ],
-    links: [{ rel: "canonical", href: "/projects/agrismart" }],
+    links: [{ rel: "canonical", href: "https://sangramsalgar.lovable.app/projects/agrismart" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sangramsalgar.lovable.app/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://sangramsalgar.lovable.app/projects"}, {"@type": "ListItem", "position": 3, "name": "AgriSmart", "item": "https://sangramsalgar.lovable.app/projects/agrismart"}]}),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({"@context": "https://schema.org", "@type": "Article", "headline": "AgriSmart \u2014 AI-Powered Crop Advisory", "author": {"@type": "Person", "name": "Sangram Santosh Salgar"}, "publisher": {"@type": "Organization", "name": "MAHASANGRAM PRIVATE LIMITED"}, "mainEntityOfPage": "https://sangramsalgar.lovable.app/projects/agrismart"}),
+      },
+    ],
   }),
   component: AgriSmartPage,
 });

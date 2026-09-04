@@ -648,3 +648,61 @@
   --inverse-foreground: oklch(0.18 0.02 195);
 }
 
+
+/* ---------- ambient motion ---------- */
+
+@keyframes grid-drift {
+  from {
+    background-position:
+      0 0,
+      0 0;
+  }
+  to {
+    background-position:
+      72px 72px,
+      72px 72px;
+  }
+}
+
+@utility grid-drift {
+  animation: grid-drift 34s linear infinite;
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@utility glow-pulse {
+  animation: glow-pulse 9s ease-in-out infinite;
+  transform-origin: 50% 0%;
+}
+
+@keyframes aurora-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@utility aurora {
+  background-image: linear-gradient(
+    115deg,
+    color-mix(in oklab, var(--accent) 16%, transparent) 0%,
+    transparent 35%,
+    color-mix(in oklab, oklch(0.72 0.16 300) 14%, transparent) 55%,
+    transparent 80%
+  );
+  background-size: 260% 260%;
+  animation: aurora-shift 18s ease-in-out infinite;
+}
