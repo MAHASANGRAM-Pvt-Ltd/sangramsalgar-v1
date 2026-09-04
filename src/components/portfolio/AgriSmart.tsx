@@ -4,7 +4,7 @@ import { ActionLink, Reveal, Section, SectionHeading } from "./primitives";
 export function AgriSmart() {
   return (
     <Section className="relative isolate overflow-hidden">
-      <div aria-hidden className="accent-glow absolute inset-x-0 top-0 -z-10 h-96 opacity-60" />
+      <div aria-hidden className="accent-glow glow-pulse absolute inset-x-0 top-0 -z-10 h-96 opacity-60" />
 
       <SectionHeading
         eyebrow="Case study"

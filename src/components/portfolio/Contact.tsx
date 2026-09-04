@@ -5,7 +5,7 @@ import { ActionLink, Reveal, Section } from "./primitives";
 export function Contact({ cvHref }: { cvHref: string }) {
   return (
     <Section id="contact" className="relative isolate overflow-hidden">
-      <div aria-hidden className="accent-glow absolute inset-x-0 bottom-0 -z-10 h-96 rotate-180 opacity-70" />
+      <div aria-hidden className="accent-glow glow-pulse absolute inset-x-0 bottom-0 -z-10 h-96 rotate-180 opacity-70" />
       <Reveal className="mx-auto max-w-3xl text-center">
         <p className="eyebrow">Contact</p>
         <h2 className="mt-5 text-3xl leading-tight font-semibold sm:text-4xl md:text-5xl">

@@ -4,7 +4,7 @@ import { Reveal, Section, SectionHeading } from "./primitives";
 export function Philosophy() {
   return (
     <Section className="relative isolate overflow-hidden">
-      <div aria-hidden className="grid-lines absolute inset-0 -z-20 opacity-70" />
+      <div aria-hidden className="grid-lines grid-drift absolute inset-0 -z-20 opacity-70" />
       <Reveal className="mx-auto max-w-3xl text-center">
         <p className="eyebrow text-accent-soft-glow breathe">Philosophy</p>
         <blockquote className="text-prism mt-6 font-display text-3xl leading-tight font-semibold sm:text-4xl md:text-5xl">
