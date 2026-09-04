@@ -63,9 +63,9 @@ export function SectionHeading({
 }) {
   return (
     <Reveal className="max-w-3xl">
-      <p className={light ? "eyebrow opacity-70" : "eyebrow"}>{eyebrow}</p>
+      <p className={light ? "eyebrow opacity-70" : "eyebrow text-accent-soft-glow"}>{eyebrow}</p>
       <h2
-        className={`mt-3 text-3xl leading-tight font-semibold sm:text-4xl md:text-[2.75rem] ${light ? "" : "text-gradient"}`}
+        className={`mt-3 text-3xl leading-tight font-semibold sm:text-4xl md:text-[2.75rem] ${light ? "" : "text-prism"}`}
       >
         {title}
       </h2>
@@ -74,6 +74,7 @@ export function SectionHeading({
         <p className={`mt-4 text-base leading-relaxed ${light ? "opacity-80" : "text-muted-foreground"}`}>{lead}</p>
       ) : null}
     </Reveal>
+
   );
 }
 

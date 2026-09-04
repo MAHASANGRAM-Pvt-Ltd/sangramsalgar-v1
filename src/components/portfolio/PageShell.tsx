@@ -24,10 +24,11 @@ export function PageShell({
 
         <header className="shell max-w-3xl pb-4">
           <Reveal>
-            <p className="eyebrow">{eyebrow}</p>
-            <h1 className="text-gradient mt-4 text-4xl leading-[1.08] font-semibold sm:text-5xl">{title}</h1>
+            <p className="eyebrow text-accent-soft-glow">{eyebrow}</p>
+            <h1 className="text-prism mt-4 text-4xl leading-[1.08] font-semibold sm:text-5xl">{title}</h1>
             {lead ? <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">{lead}</p> : null}
           </Reveal>
+
         </header>
         {children}
       </main>
