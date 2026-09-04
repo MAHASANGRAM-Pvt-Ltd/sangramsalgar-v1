@@ -72,13 +72,13 @@ export function Hero({ cvHref }: { cvHref: string }) {
       <div className="shell grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <Reveal>
-            <p className="eyebrow">
+            <p className="eyebrow text-accent-soft-glow breathe">
               {PROFILE.company} · Est. {PROFILE.founded}
             </p>
           </Reveal>
 
           <Reveal delay={80}>
-            <h1 className="text-gradient mt-6 text-4xl leading-[1.05] font-semibold sm:text-5xl md:text-6xl lg:text-[4.1rem]">
+            <h1 className="text-prism mt-6 text-4xl leading-[1.05] font-semibold sm:text-5xl md:text-6xl lg:text-[4.1rem]">
               Building Technology That Works for People.
             </h1>
           </Reveal>
@@ -89,11 +89,14 @@ export function Hero({ cvHref }: { cvHref: string }) {
 
           <Reveal delay={220}>
             <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className="font-display text-sm font-semibold tracking-[0.16em] uppercase">{PROFILE.name}</span>
+              <span className="text-shimmer font-display text-sm font-semibold tracking-[0.16em] uppercase">
+                {PROFILE.name}
+              </span>
               <span aria-hidden className="h-4 w-px bg-border-strong" />
               <span className="text-xs text-muted-foreground">{PROFILE.roles.join(" • ")}</span>
             </div>
           </Reveal>
+
 
           <Reveal delay={280}>
             <div className="mt-10 flex flex-wrap items-center gap-3">
