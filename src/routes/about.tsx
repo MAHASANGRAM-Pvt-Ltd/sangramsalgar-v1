@@ -24,6 +24,16 @@ export const Route = createFileRoute("/about")({
       { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [{ rel: "canonical", href: "https://sangramsalgar.lovable.app/about" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sangramsalgar.lovable.app/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://sangramsalgar.lovable.app/about"}]}),
+      },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({"@context": "https://schema.org", "@type": "ProfilePage", "name": "About Sangram Santosh Salgar", "url": "https://sangramsalgar.lovable.app/about", "mainEntity": {"@type": "Person", "name": "Sangram Santosh Salgar", "jobTitle": "Founder & CEO, Computer Engineer", "url": "https://sangramsalgar.lovable.app/"}}),
+      },
+    ],
   }),
   component: AboutPage,
 });
