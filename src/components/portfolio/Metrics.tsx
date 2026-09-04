@@ -9,9 +9,9 @@ export function ImpactMetrics() {
           <Reveal
             key={m.label}
             delay={i * 60}
-            className="relative border-b border-border px-2 py-8 sm:px-4 lg:border-b-0"
+            className="glow-hover relative border-b border-border px-2 py-8 sm:px-4 lg:border-b-0"
           >
-            <p className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
+            <p className="text-prism font-display text-2xl font-semibold tracking-tight sm:text-3xl">
               <Counter
                 value={m.value}
                 suffix={"suffix" in m ? m.suffix : ""}
@@ -21,6 +21,7 @@ export function ImpactMetrics() {
             </p>
             <p className="mt-2 text-xs leading-snug text-muted-foreground">{m.label}</p>
           </Reveal>
+
         ))}
       </div>
     </section>
