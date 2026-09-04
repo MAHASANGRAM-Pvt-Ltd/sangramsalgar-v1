@@ -6,9 +6,10 @@ export function Philosophy() {
     <Section className="relative isolate overflow-hidden">
       <div aria-hidden className="grid-lines absolute inset-0 -z-20 opacity-70" />
       <Reveal className="mx-auto max-w-3xl text-center">
-        <p className="eyebrow">Philosophy</p>
-        <blockquote className="text-gradient mt-6 font-display text-3xl leading-tight font-semibold sm:text-4xl md:text-5xl">
+        <p className="eyebrow text-accent-soft-glow breathe">Philosophy</p>
+        <blockquote className="text-prism mt-6 font-display text-3xl leading-tight font-semibold sm:text-4xl md:text-5xl">
           “Build technology that creates meaningful impact.”
+
         </blockquote>
         <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
           Technology is most valuable when it improves access, creates opportunity and solves real-world problems.
