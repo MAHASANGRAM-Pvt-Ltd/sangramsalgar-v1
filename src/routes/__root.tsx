@@ -89,7 +89,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#181818" },
       { property: "og:site_name", content: "Sangram Santosh Salgar" },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "google", content: "notranslate" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Sangram Santosh Salgar",
+          url: "https://sangramsalgar.lovable.app/",
+          inLanguage: "en-IN",
+          publisher: {
+            "@type": "Organization",
+            name: "MAHASANGRAM PRIVATE LIMITED",
+            url: "https://sangramsalgar.lovable.app/",
+          },
+        }),
+      },
     ],
     links: [
       {
