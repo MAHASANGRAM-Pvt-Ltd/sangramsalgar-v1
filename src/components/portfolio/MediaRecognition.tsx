@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { MEDIA_MENTIONS } from "@/lib/portfolio-data";
 import { Reveal, Section, SectionHeading } from "./primitives";
 
@@ -22,6 +23,15 @@ export function MediaRecognition() {
           </Reveal>
         ))}
       </ul>
+      <Reveal delay={120}>
+        <p className="mt-8 text-sm text-muted-foreground">
+          Full list of engagements, articles and appearances on the{" "}
+          <Link to="/speaking" className="underline-grow font-medium text-accent">
+            speaking &amp; media page
+          </Link>
+          .
+        </p>
+      </Reveal>
     </Section>
   );
 }
