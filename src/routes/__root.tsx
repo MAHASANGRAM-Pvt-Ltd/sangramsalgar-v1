@@ -87,11 +87,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Sangram Santosh Salgar" },
       { name: "robots", content: "index, follow" },
       { name: "theme-color", content: "#181818" },
+      {
+        name: "google-site-verification",
+        content: "x3EMfUtsyHn1WxnqjjTwexizu_6A99YAFP08n2ANHB4",
+      },
       { property: "og:site_name", content: "Sangram Santosh Salgar" },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "en_IN" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "google", content: "notranslate" },
+
     ],
     scripts: [
       {
