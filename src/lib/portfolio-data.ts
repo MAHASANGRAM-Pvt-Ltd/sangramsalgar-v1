@@ -473,3 +473,70 @@ export const FAQ = [
     a: "Email is best: sangramsalgar1409@gmail.com. LinkedIn works as well for professional introductions.",
   },
 ] as const;
+
+export const SPEAKING_TOPICS = [
+  { title: "AI for agriculture", detail: "Advisory systems, soil and weather intelligence, and multilingual delivery to smallholder farms." },
+  { title: "Climate resilience", detail: "Turning environmental datasets into local signals communities can act on." },
+  { title: "Responsible AI", detail: "Multilingual fairness, content moderation and evidence-driven deployment." },
+  { title: "Digital governance", detail: "Civic data, public-interest technology and faster, clearer public systems." },
+  { title: "Youth-led innovation", detail: "Building a technology venture as a student, and the road from idea to pilot." },
+] as const;
+
+export const SPEAKING_ENGAGEMENTS = [
+  {
+    event: "Global Youth Parliament",
+    org: "Nepal",
+    year: "2021, 2023, 2024",
+    format: "Youth leadership forum",
+    detail: "Participated across three editions; recognised with the Global Youth Leadership Award for youth-led social impact work.",
+  },
+  {
+    event: "India International Model United Nations (IMUN)",
+    org: "International internship programme",
+    year: "2025",
+    format: "Diplomacy simulation",
+    detail: "Took part in international diplomacy simulations and multilateral policy dialogues.",
+  },
+  {
+    event: "World Food India",
+    org: "Ministry of Food Processing Industries",
+    year: "2024",
+    format: "National event",
+    detail: "Presented the FoodBank hyperlocal food redistribution initiative, which was recognised at the event.",
+  },
+  {
+    event: "MyGov India — Campus Ambassador",
+    org: "Government of India",
+    year: "Ongoing",
+    format: "Campus outreach",
+    detail: "Registered Changemaker and Campus Ambassador supporting national civic campaigns on campus.",
+  },
+  {
+    event: "Tryst, IIT Delhi — Campus Ambassador",
+    org: "IIT Delhi",
+    year: "Ongoing",
+    format: "Campus outreach",
+    detail: "Represented the technology festival on campus and supported student outreach.",
+  },
+] as const;
+
+export const SPEAKING_WRITING = [
+  {
+    title: "AI-powered content moderation for responsible digital ecosystems",
+    outlet: "IndiaAI (Government of India)",
+    year: "2024",
+    detail: "Research published on India's national AI platform, covering multilingual harmful-content detection.",
+  },
+  {
+    title: "Co-authored books",
+    outlet: "Multiple publishers",
+    year: "Ongoing",
+    detail: "Contributor to 30+ co-authored books.",
+  },
+  {
+    title: "Technical discussions",
+    outlet: "OpenAI Developer Forum",
+    year: "Ongoing",
+    detail: "Active contributor to discussions in the global AI developer community.",
+  },
+] as const;

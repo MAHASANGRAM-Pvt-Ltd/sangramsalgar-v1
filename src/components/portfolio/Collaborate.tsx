@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { COLLABORATE_AREAS } from "@/lib/portfolio-data";
 import { Reveal, Section, SectionHeading } from "./primitives";
 
@@ -20,6 +21,15 @@ export function Collaborate() {
           </Reveal>
         ))}
       </ul>
+      <Reveal delay={120}>
+        <p className="mt-8 text-sm text-muted-foreground">
+          For talks, workshops and media appearances, see the{" "}
+          <Link to="/speaking" className="underline-grow font-medium text-accent">
+            speaking &amp; media page
+          </Link>
+          .
+        </p>
+      </Reveal>
     </Section>
   );
 }
