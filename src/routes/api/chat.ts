@@ -24,7 +24,7 @@ function buildSystemPrompt() {
     `CONTACT: email ${PROFILE.email}, phone ${PROFILE.phone}, LinkedIn ${PROFILE.linkedin}.`,
     `HEADLINE: ${PROFILE.headline} — ${PROFILE.sub}`,
     `FOCUS AREAS: ${FOCUS_AREAS.join("; ")}`,
-    `KEY NUMBERS: ${METRICS.map((m) => `${m.raw ?? m.value}${m.suffix ?? ""} ${m.label}`).join("; ")}`,
+    `KEY NUMBERS: ${METRICS.map((m) => `${"raw" in m ? m.raw : m.value}${m.suffix ?? ""} ${m.label}`).join("; ")}`,
     `TIMELINE: ${JSON.stringify(TIMELINE)}`,
     `PROJECTS: ${JSON.stringify(PROJECTS)}`,
     `EXPERIENCE: ${JSON.stringify(EXPERIENCE)}`,
@@ -54,7 +54,7 @@ export const Route = createFileRoute("/api/chat")({
         const result = streamText({
           model: gateway("google/gemini-3.7-flash"),
           system: buildSystemPrompt(),
-          messages: convertToModelMessages(messages ?? []),
+          messages: await convertToModelMessages(messages ?? []),
         });
 
         return result.toUIMessageStreamResponse({
