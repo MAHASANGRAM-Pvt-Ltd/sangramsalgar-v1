@@ -83,10 +83,7 @@ function Panel({ onClose }: { onClose: () => void }) {
 
           {messages.map((message) => (
             <Message from={message.role} key={message.id}>
-              <MessageContent
-                variant={message.role === "user" ? "contained" : "flat"}
-                className={message.role === "user" ? "bg-primary text-primary-foreground" : ""}
-              >
+              <MessageContent>
                 {message.parts.map((part, i) =>
                   part.type === "text" ? (
                     <MessageResponse key={i}>{part.text}</MessageResponse>
