@@ -15,6 +15,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as SpeakingRouteImport } from './routes/speaking'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ProjectsAgrismartRouteImport } from './routes/projects.agrismart'
 
 const IndexRoute = IndexRouteImport.update({
@@ -47,6 +48,11 @@ const SpeakingRoute = SpeakingRouteImport.update({
   path: '/speaking',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsAgrismartRoute = ProjectsAgrismartRouteImport.update({
   id: '/agrismart',
   path: '/agrismart',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/experience': typeof ExperienceRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/speaking': typeof SpeakingRoute
+  '/api/chat': typeof ApiChatRoute
   '/projects/agrismart': typeof ProjectsAgrismartRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/experience': typeof ExperienceRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/speaking': typeof SpeakingRoute
+  '/api/chat': typeof ApiChatRoute
   '/projects/agrismart': typeof ProjectsAgrismartRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/experience': typeof ExperienceRoute
   '/projects': typeof ProjectsRouteWithChildren
   '/speaking': typeof SpeakingRoute
+  '/api/chat': typeof ApiChatRoute
   '/projects/agrismart': typeof ProjectsAgrismartRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/projects'
     | '/speaking'
+    | '/api/chat'
     | '/projects/agrismart'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -99,6 +109,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/projects'
     | '/speaking'
+    | '/api/chat'
     | '/projects/agrismart'
   id:
     | '__root__'
@@ -108,6 +119,7 @@ export interface FileRouteTypes {
     | '/experience'
     | '/projects'
     | '/speaking'
+    | '/api/chat'
     | '/projects/agrismart'
   fileRoutesById: FileRoutesById
 }
@@ -118,6 +130,7 @@ export interface RootRouteChildren {
   ExperienceRoute: typeof ExperienceRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
   SpeakingRoute: typeof SpeakingRoute
+  ApiChatRoute: typeof ApiChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -164,6 +177,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpeakingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/agrismart': {
       id: '/projects/agrismart'
       path: '/agrismart'
@@ -193,6 +213,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExperienceRoute: ExperienceRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
   SpeakingRoute: SpeakingRoute,
+  ApiChatRoute: ApiChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
