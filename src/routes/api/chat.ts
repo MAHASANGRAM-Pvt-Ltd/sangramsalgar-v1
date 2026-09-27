@@ -3,7 +3,10 @@ import { convertToModelMessages, streamText, type UIMessage } from "ai";
 
 import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
 import {
+  AGRISMART_FEATURES,
+  AGRISMART_FLOW,
   AWARDS,
+  CIVIC_WORK,
   COLLABORATE_AREAS,
   EXPERIENCE,
   FAQ,

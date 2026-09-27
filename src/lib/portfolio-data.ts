@@ -257,6 +257,34 @@ export const AGRISMART_FEATURES = [
   "Agricultural marketplace",
 ] as const;
 
+export const CIVIC_WORK = [
+  {
+    area: "Digital governance & municipal data",
+    detail:
+      "Supported civic data management, digital record-keeping and urban planning visualisation at Pune Municipal Corporation.",
+  },
+  {
+    area: "Human rights & AI policy",
+    detail:
+      "Researched AI applications in human rights monitoring and documentation during an internship with the National Human Rights Commission of India.",
+  },
+  {
+    area: "Community development (UN)",
+    detail:
+      "Contributed to UNDP-led community development initiatives aligned with the Sustainable Development Goals as a UN Volunteer.",
+  },
+  {
+    area: "National civic campaigns",
+    detail:
+      "Registered Changemaker and Campus Ambassador with MyGov India, supporting national civic awareness campaigns on campus.",
+  },
+  {
+    area: "Civic technology projects",
+    detail:
+      "Built civic-tech systems including DRISHTI AI (computer vision for public monitoring), ASGT (adaptive traffic signals with emergency-vehicle priority) and FoodBank (hyperlocal surplus food redistribution, recognised at World Food India 2024).",
+  },
+] as const;
+
 export const TECH_STACK = [
   { group: "Programming", items: ["Python", "Java", "C++", "SQL", "Kotlin"] },
   { group: "AI / ML", items: ["TensorFlow", "Scikit-Learn", "NLP", "Computer Vision"] },
