@@ -3,7 +3,10 @@ import { convertToModelMessages, streamText, type UIMessage } from "ai";
 
 import { createLovableAiGatewayProvider } from "@/lib/ai-gateway.server";
 import {
+  AGRISMART_FEATURES,
+  AGRISMART_FLOW,
   AWARDS,
+  CIVIC_WORK,
   COLLABORATE_AREAS,
   EXPERIENCE,
   FAQ,
@@ -27,6 +30,9 @@ function buildSystemPrompt() {
     `KEY NUMBERS: ${METRICS.map((m) => `${"raw" in m ? m.raw : m.value}${m.suffix ?? ""} ${m.label}`).join("; ")}`,
     `TIMELINE: ${JSON.stringify(TIMELINE)}`,
     `PROJECTS: ${JSON.stringify(PROJECTS)}`,
+    `AGRISMART ARCHITECTURE (pipeline steps): ${JSON.stringify(AGRISMART_FLOW)}`,
+    `AGRISMART CAPABILITIES: ${AGRISMART_FEATURES.join("; ")}`,
+    `CIVIC WORK: ${JSON.stringify(CIVIC_WORK)}`,
     `EXPERIENCE: ${JSON.stringify(EXPERIENCE)}`,
     `AWARDS: ${JSON.stringify(AWARDS)}`,
     `SPEAKING TOPICS: ${JSON.stringify(SPEAKING_TOPICS)}`,
