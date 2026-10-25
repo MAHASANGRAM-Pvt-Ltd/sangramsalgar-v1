@@ -16,7 +16,7 @@ import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as SpeakingRouteImport } from './routes/speaking'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
-import { Route as ProjectsAgrismartRouteImport } from './routes/projects.agrismart'
+import { Route as ProjectsAgrismartRouteImport } from './routes/projects_.agrismart'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -54,9 +54,9 @@ const ApiChatRoute = ApiChatRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsAgrismartRoute = ProjectsAgrismartRouteImport.update({
-  id: '/agrismart',
-  path: '/agrismart',
-  getParentRoute: () => ProjectsRoute,
+  id: '/projects_/agrismart',
+  path: '/projects/agrismart',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -64,7 +64,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
-  '/projects': typeof ProjectsRouteWithChildren
+  '/projects': typeof ProjectsRoute
   '/speaking': typeof SpeakingRoute
   '/api/chat': typeof ApiChatRoute
   '/projects/agrismart': typeof ProjectsAgrismartRoute
@@ -74,7 +74,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
-  '/projects': typeof ProjectsRouteWithChildren
+  '/projects': typeof ProjectsRoute
   '/speaking': typeof SpeakingRoute
   '/api/chat': typeof ApiChatRoute
   '/projects/agrismart': typeof ProjectsAgrismartRoute
@@ -85,10 +85,10 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/experience': typeof ExperienceRoute
-  '/projects': typeof ProjectsRouteWithChildren
+  '/projects': typeof ProjectsRoute
   '/speaking': typeof SpeakingRoute
   '/api/chat': typeof ApiChatRoute
-  '/projects/agrismart': typeof ProjectsAgrismartRoute
+  '/projects_/agrismart': typeof ProjectsAgrismartRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -120,7 +120,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/speaking'
     | '/api/chat'
-    | '/projects/agrismart'
+    | '/projects_/agrismart'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -128,9 +128,10 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   ExperienceRoute: typeof ExperienceRoute
-  ProjectsRoute: typeof ProjectsRouteWithChildren
+  ProjectsRoute: typeof ProjectsRoute
   SpeakingRoute: typeof SpeakingRoute
   ApiChatRoute: typeof ApiChatRoute
+  ProjectsAgrismartRoute: typeof ProjectsAgrismartRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -184,36 +185,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects/agrismart': {
-      id: '/projects/agrismart'
-      path: '/agrismart'
+    '/projects_/agrismart': {
+      id: '/projects_/agrismart'
+      path: '/projects/agrismart'
       fullPath: '/projects/agrismart'
       preLoaderRoute: typeof ProjectsAgrismartRouteImport
-      parentRoute: typeof ProjectsRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
-
-interface ProjectsRouteChildren {
-  ProjectsAgrismartRoute: typeof ProjectsAgrismartRoute
-}
-
-const ProjectsRouteChildren: ProjectsRouteChildren = {
-  ProjectsAgrismartRoute: ProjectsAgrismartRoute,
-}
-
-const ProjectsRouteWithChildren = ProjectsRoute._addFileChildren(
-  ProjectsRouteChildren,
-)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   ExperienceRoute: ExperienceRoute,
-  ProjectsRoute: ProjectsRouteWithChildren,
+  ProjectsRoute: ProjectsRoute,
   SpeakingRoute: SpeakingRoute,
   ApiChatRoute: ApiChatRoute,
+  ProjectsAgrismartRoute: ProjectsAgrismartRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
