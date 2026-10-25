@@ -1,5 +1,6 @@
-import { AGRISMART_FEATURES, AGRISMART_FLOW } from "@/lib/portfolio-data";
+import { AGRISMART_FEATURES, AGRISMART_FLOW, AGRISMART_SEO } from "@/lib/portfolio-data";
 import { ActionLink, Reveal, Section, SectionHeading } from "./primitives";
+
 
 export function AgriSmart() {
   return (
@@ -50,10 +51,25 @@ export function AgriSmart() {
             Startup Programme and Google Cloud for Startups.
           </p>
           <div className="mt-7">
-            <ActionLink href="#contact">View AgriSmart</ActionLink>
+            <ActionLink href="/projects/agrismart">View AgriSmart</ActionLink>
           </div>
         </Reveal>
       </div>
+
+      <Reveal className="panel mt-14 p-6 md:p-10">
+        <p className="eyebrow">About AgriSmart</p>
+        <h3 className="text-prism mt-3 max-w-3xl font-display text-2xl font-semibold sm:text-3xl">
+          {AGRISMART_SEO.heading}
+        </h3>
+        <div className="mt-6 grid gap-5 lg:grid-cols-2">
+          {AGRISMART_SEO.paragraphs.map((para, i) => (
+            <p key={i} className="text-sm leading-relaxed text-muted-foreground md:text-[0.95rem]">
+              {para}
+            </p>
+          ))}
+        </div>
+      </Reveal>
     </Section>
   );
 }
+
