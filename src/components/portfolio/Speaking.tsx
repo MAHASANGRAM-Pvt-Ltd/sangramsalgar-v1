@@ -1,5 +1,26 @@
-import { SPEAKING_ENGAGEMENTS, SPEAKING_TOPICS, SPEAKING_WRITING } from "@/lib/portfolio-data";
+import { SPEAKING_ENGAGEMENTS, SPEAKING_SEO, SPEAKING_TOPICS, SPEAKING_WRITING } from "@/lib/portfolio-data";
 import { Chip, Reveal, Section, SectionHeading } from "./primitives";
+
+export function SpeakingOverview() {
+  return (
+    <Section>
+      <Reveal className="panel p-6 md:p-10">
+        <p className="eyebrow">Overview</p>
+        <h2 className="text-prism mt-3 max-w-3xl font-display text-2xl font-semibold sm:text-3xl">
+          {SPEAKING_SEO.heading}
+        </h2>
+        <div className="mt-6 space-y-5">
+          {SPEAKING_SEO.paragraphs.map((para, i) => (
+            <p key={i} className="max-w-4xl text-sm leading-relaxed text-muted-foreground md:text-[0.95rem]">
+              {para}
+            </p>
+          ))}
+        </div>
+      </Reveal>
+    </Section>
+  );
+}
+
 
 export function SpeakingTopics() {
   return (

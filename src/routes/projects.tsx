@@ -2,10 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/portfolio/PageShell";
 import { Projects } from "@/components/portfolio/Projects";
 import { Company } from "@/components/portfolio/Company";
+import { CivicWork } from "@/components/portfolio/CivicWork";
 
-const TITLE = "Projects & Ventures | Sangram Santosh Salgar";
+const TITLE = "Projects & Ventures | AI, AgriTech & Civic Technology — Sangram Santosh Salgar";
 const DESCRIPTION =
-  "AI, AgriTech, climate and civic-tech projects by Sangram Santosh Salgar — AgriSmart, FoodBank, VetoAI, KLIMET, ASGT, SmartVillages and more.";
+  "AI, AgriTech, climate and civic technology projects from India by Sangram Santosh Salgar and MAHASANGRAM PRIVATE LIMITED — AgriSmart AI crop advisory, FoodBank food redistribution, ASGT smart traffic management, DRISHTI AI computer vision, civic work in digital governance and more.";
+
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -40,10 +42,12 @@ function ProjectsPage() {
     <PageShell
       eyebrow="Projects"
       title="Initiatives Built for Impact."
-      lead="Eleven ventures and research initiatives across AI, agriculture, climate, IoT and civic technology — each solving a real, documented problem."
+      lead="Eleven ventures and research initiatives across AI, agriculture, climate, IoT and civic technology — each solving a real, documented problem in India's farms, cities and public systems."
     >
       <Projects />
       <Company />
+      <CivicWork />
     </PageShell>
+
   );
 }

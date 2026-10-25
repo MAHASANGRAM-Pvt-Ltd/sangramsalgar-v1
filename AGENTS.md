@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Routing
+- Subpages must be flat route files (e.g. `projects_.agrismart.tsx`), never dot-nested under a full page route (`projects.agrismart.tsx`): the parent page doesn't render `<Outlet />`, so a dot-nested child silently renders the parent page instead.

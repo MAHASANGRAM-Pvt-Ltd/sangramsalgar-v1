@@ -4,9 +4,10 @@ import { AgriSmart } from "@/components/portfolio/AgriSmart";
 
 const TITLE = "AgriSmart — AI-Powered Crop Advisory | Sangram Santosh Salgar";
 const DESCRIPTION =
-  "AgriSmart: an AI-powered crop advisory ecosystem by MAHASANGRAM — soil analysis, weather intelligence, IoT monitoring and multilingual farmer support.";
+  "AgriSmart is an AI-powered crop advisory ecosystem for smallholder farmers in India — soil health analysis, weather intelligence, IoT field monitoring, crop disease detection and multilingual farmer support, built by MAHASANGRAM PRIVATE LIMITED and selected for BIRAC's National Bio-Entrepreneurship Programme.";
 
-export const Route = createFileRoute("/projects/agrismart")({
+
+export const Route = createFileRoute("/projects_/agrismart")({
   head: () => ({
     meta: [
       { title: TITLE },

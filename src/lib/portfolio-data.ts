@@ -568,3 +568,35 @@ export const SPEAKING_WRITING = [
     detail: "Active contributor to discussions in the global AI developer community.",
   },
 ] as const;
+
+// ---------- SEO long-form content (targeted search copy; all claims verified) ----------
+
+export const AGRISMART_SEO = {
+  heading: "AI-powered crop advisory for smallholder farmers in India",
+  paragraphs: [
+    "AgriSmart is an AI-powered crop advisory ecosystem built by MAHASANGRAM PRIVATE LIMITED, a technology venture founded in Pune, India by Sangram Santosh Salgar. It is designed around one problem: smallholder farmers need timely, localised and language-accessible guidance on crops, soil and weather risk — the decisions that decide a season.",
+    "The system works in five connected layers. The farmer starts with a field question — their crop, plot and language. A unified data layer combines soil analysis, weather intelligence, crop data, IoT field sensing and remote sensing. AI/ML models then analyse yield potential, risk and crop disease signals, producing a contextual advisory for the specific plot, delivered as actionable recommendations: what to do, when, and why.",
+    "AgriSmart brings smart farming and precision agriculture capabilities to plots that enterprise agritech usually skips: AI crop advisory, soil health analysis, weather intelligence, IoT field monitoring, crop disease detection, irrigation recommendations and expert consultation — with multilingual support designed for India's regional languages and an agricultural marketplace connecting farmers to inputs and buyers.",
+    "The venture was selected for BIRAC's National Bio-Entrepreneurship Programme and onboarded to the IBM Cloud Startup Programme and Google Cloud for Startups — cloud infrastructure that lets the advisory scale across crops, seasons and regions of India.",
+  ],
+} as const;
+
+export const CIVIC_SEO = {
+  heading: "AI and civic technology for digital governance in India",
+  lead: "Technology for the public good is a running thread through Sangram's work — civic technology and AI for digital governance, built and tested inside India's public systems rather than around them.",
+  paragraphs: [
+    "That conviction comes from hands-on public-sector experience: civic data management, digital record-keeping and urban planning visualisation at Pune Municipal Corporation; research on AI applications in human rights monitoring during an internship with the National Human Rights Commission of India; SDG-aligned community development as a UN Volunteer with UNDP; and national civic awareness campaigns on campus as a registered Changemaker and Campus Ambassador with MyGov India.",
+    "This public-system grounding shapes the civic-technology products built at MAHASANGRAM: DRISHTI AI, a computer-vision system for automated detection and monitoring in civic and safety contexts; ASGT (Automatic Signal Generation Technology), an AI and IoT adaptive traffic management system with emergency-vehicle priority routing; and FoodBank, a hyperlocal surplus food redistribution initiative recognised at World Food India 2024 by the Ministry of Food Processing Industries.",
+    "The goal is consistent across every civic project: public systems that are faster, clearer and more accountable — AI applied where it changes an actual decision, in the language of the person it serves.",
+  ],
+} as const;
+
+export const SPEAKING_SEO = {
+  heading: "Speaking on AI for agriculture, climate resilience and responsible AI",
+  paragraphs: [
+    "Sangram Santosh Salgar speaks and writes about AI for agriculture, climate resilience, responsible AI and digital governance in India — always from work actually built and deployed with MAHASANGRAM PRIVATE LIMITED, not slideware.",
+    "Talks and workshops draw on deployed systems: AI crop advisory and smart farming for smallholder farms, turning climate and environmental data into local resilience signals communities can act on, multilingual fairness and responsible content moderation for India's linguistic diversity, public-interest technology and civic data, and the road from student idea to national-programme selection.",
+    "His research on AI-powered content moderation for responsible digital ecosystems is published on IndiaAI, the Government of India's national AI platform. He contributes to technical discussions in the OpenAI Developer Forum and has contributed to 30+ co-authored books.",
+  ],
+} as const;
+
