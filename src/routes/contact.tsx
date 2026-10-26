@@ -46,6 +46,7 @@ function ContactPage() {
       lead="Open to research, pilots, mentorship, speaking and media. Email is the fastest channel."
     >
       <ContactChannels />
+      <EnquiryForm />
       <Collaborate />
       <Faq />
       <div className="-mt-20 md:-mt-28">
