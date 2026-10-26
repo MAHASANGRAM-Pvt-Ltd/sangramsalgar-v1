@@ -14,7 +14,7 @@ const CHANNELS = [
     label: "Phone",
     value: PROFILE.phone,
     href: `tel:${PROFILE.phone.replace(/\s/g, "")}`,
-    detail: `Direct call or WhatsApp · ${PROFILE.location}`,
+    detail: `Direct call · ${PROFILE.location}`,
     icon: "☎",
   },
   {
