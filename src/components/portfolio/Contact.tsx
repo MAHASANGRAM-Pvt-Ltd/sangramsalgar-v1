@@ -1,6 +1,71 @@
 import { Link } from "@tanstack/react-router";
 import { PROFILE } from "@/lib/portfolio-data";
-import { ActionLink, Reveal, Section } from "./primitives";
+import { ActionLink, Reveal, Section, SectionHeading } from "./primitives";
+
+const CHANNELS = [
+  {
+    label: "Email",
+    value: PROFILE.email,
+    href: `mailto:${PROFILE.email}`,
+    detail: "Fastest channel — usually replies within a day",
+    icon: "✉",
+  },
+  {
+    label: "Phone",
+    value: PROFILE.phone,
+    href: `tel:${PROFILE.phone.replace(/\s/g, "")}`,
+    detail: `Available 10:00–20:00 IST · ${PROFILE.location}`,
+    icon: "☎",
+  },
+  {
+    label: "LinkedIn",
+    value: "sangramsalgar",
+    href: PROFILE.linkedin,
+    detail: "Connect professionally or send a message there",
+    icon: "in",
+  },
+] as const;
+
+export function ContactChannels() {
+  return (
+    <Section id="reach-me">
+      <SectionHeading
+        eyebrow="Direct Lines"
+        title="Three Ways to Reach Me."
+        lead="Pick whichever suits you — email for detailed proposals, phone for quick conversations, LinkedIn for professional connections."
+      />
+      <ul className="mt-12 grid gap-4 md:grid-cols-3">
+        {CHANNELS.map((channel, i) => (
+          <Reveal as="li" key={channel.label} delay={i * 80}>
+            <a
+              href={channel.href}
+              {...(channel.label === "LinkedIn" ? { target: "_blank", rel: "noreferrer noopener" } : {})}
+              className="panel lift glow-hover group flex h-full flex-col p-6"
+            >
+              <span
+                aria-hidden
+                className="grid size-11 place-items-center rounded-full border border-border bg-surface font-display text-sm font-bold text-accent transition-all duration-300 group-hover:border-accent/60 group-hover:text-accent"
+              >
+                {channel.icon}
+              </span>
+              <p className="mt-4 font-mono text-xs tracking-widest text-muted-foreground uppercase">
+                {channel.label}
+              </p>
+              <p className="text-shimmer mt-1 break-all font-semibold">{channel.value}</p>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{channel.detail}</p>
+              <span
+                aria-hidden
+                className="mt-auto pt-4 text-sm font-medium text-accent transition-transform duration-300 group-hover:translate-x-1"
+              >
+                Reach out →
+              </span>
+            </a>
+          </Reveal>
+        ))}
+      </ul>
+    </Section>
+  );
+}
 
 export function Contact({ cvHref }: { cvHref: string }) {
   return (
