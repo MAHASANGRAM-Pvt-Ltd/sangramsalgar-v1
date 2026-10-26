@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/portfolio/PageShell";
 import { Contact, ContactChannels } from "@/components/portfolio/Contact";
+import { EnquiryForm } from "@/components/portfolio/EnquiryForm";
 import { Collaborate } from "@/components/portfolio/Collaborate";
 import { Faq } from "@/components/portfolio/Faq";
 import cvAsset from "@/assets/cv.asset.json";
