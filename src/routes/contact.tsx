@@ -30,7 +30,7 @@ export const Route = createFileRoute("/contact")({
       },
       {
         type: "application/ld+json",
-        children: JSON.stringify({"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact Sangram Santosh Salgar", "url": "https://sangramsalgar.lovable.app/contact"}),
+          children: JSON.stringify({"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact Sangram Santosh Salgar", "url": "https://sangramsalgar.lovable.app/contact", "about": {"@type": "Person", "name": "Sangram Santosh Salgar", "email": "mailto:sangramsalgar1409@gmail.com", "telephone": "+91 77568 44169", "sameAs": ["https://www.linkedin.com/in/sangramsalgar"]}}),
       },
     ],
   }),
