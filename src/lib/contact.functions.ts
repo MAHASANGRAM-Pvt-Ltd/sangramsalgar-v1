@@ -1,4 +1,4 @@
-import { createServerFn, getRequestHeader } from "@tanstack/react-start";
+import { createServerFn, getRequest } from "@tanstack/react-start";
 import { z } from "zod";
 
 export const ENQUIRY_TOPICS = [
@@ -55,9 +55,10 @@ export const submitEnquiry = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }): Promise<EnquiryResult> => {
     // inputValidator can short-circuit with an EnquiryResult-shaped failure.
-    if ("ok" in data && data.ok === false) return data;
+    if ("ok" in data) return data;
 
-    const ip = getRequestHeader("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const request = getRequest();
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
     const { rateLimit } = await import("./contact-rate.server");
     if (!rateLimit(`enquiry:${ip}`)) {
       return {
