@@ -8,3 +8,4 @@
 - [x] Footer: links to new pages
 - [x] public/sitemap.xml + robots.txt Sitemap line
 - [x] Verified: build OK, all routes 200, screenshots confirmed
+- [ ] Blog: publish articles & speaking talks (linked from Speaking page) — scope pending user answers
