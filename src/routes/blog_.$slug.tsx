@@ -19,8 +19,8 @@ export const Route = createFileRoute("/blog_/$slug")({
     if (!post) throw notFound();
     return post;
   },
-  head: ({ match }: { match: { loaderData?: PostFull | null } }) => {
-    const post = match.loaderData;
+  head: (ctx) => {
+    const post = ctx.match.loaderData as PostFull | undefined;
     if (!post) return { meta: [{ title: "Post not found | Sangram Salgar" }] };
     const title = `${post.title} | Sangram Salgar`;
     const description = post.excerpt || post.content_md.slice(0, 155);

@@ -118,9 +118,9 @@ export function ParticleField({ className = "", density = 26000 }: { className?:
         ctx.fill();
       }
       for (let i = 0; i < particles.length; i++) {
+        const a = particles[i]!;
         for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i];
-          const b = particles[j];
+          const b = particles[j]!;
           const dx = a.x - b.x;
           const dy = a.y - b.y;
           const d2 = dx * dx + dy * dy;
@@ -198,12 +198,12 @@ export function TiltCard({ children, className = "" }: { children: ReactNode; cl
       el.style.setProperty("--my", `${py * 100}%`);
       el.style.setProperty("--rx", `${(0.5 - py) * 5}deg`);
       el.style.setProperty("--ry", `${(px - 0.5) * 6}deg`);
-      el.dataset.tilt = "on";
+      el.dataset["tilt"] = "on";
     };
     const onLeave = () => {
       el.style.setProperty("--rx", "0deg");
       el.style.setProperty("--ry", "0deg");
-      el.dataset.tilt = "off";
+      el.dataset["tilt"] = "off";
     };
 
     el.addEventListener("pointermove", onMove);
@@ -242,7 +242,7 @@ export function Typewriter({ phrases, className = "" }: { phrases: string[]; cla
 
   useEffect(() => {
     if (reduced()) return;
-    const current = phrases[phIndex % phrases.length];
+    const current = phrases[phIndex % phrases.length] ?? text;
     let timer: ReturnType<typeof setTimeout>;
 
     if (phase === "holding") {
