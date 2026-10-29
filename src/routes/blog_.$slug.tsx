@@ -13,7 +13,7 @@ const postQuery = (slug: string) =>
     queryFn: () => getPublishedPost({ data: { slug } }),
   });
 
-export const Route = createFileRoute("/blog/$slug")({
+export const Route = createFileRoute("/blog_/$slug")({
   loader: async ({ params, context }) => {
     const post = await context.queryClient.ensureQueryData(postQuery(params.slug));
     if (!post) throw notFound();
