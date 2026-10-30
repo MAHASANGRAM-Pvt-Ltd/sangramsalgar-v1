@@ -1,5 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { createFileRoute } from "@tanstack/react-start";
+import { createFileRoute } from "@tanstack/react-router";
 
 import cvAsset from "@/assets/cv.asset.json";
 import { PROFILE } from "@/lib/portfolio-data";
