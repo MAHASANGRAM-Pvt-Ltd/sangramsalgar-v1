@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { FOCUS_AREAS, PROJECTS } from "@/lib/portfolio-data";
+import { TiltCard } from "./motion";
 import { Chip, Reveal, Section, SectionHeading } from "./primitives";
 
 const PAGES = [
@@ -45,19 +46,21 @@ export function HomeHighlights() {
         <div className="mt-12 grid gap-4 sm:grid-cols-2">
           {PAGES.map((p, i) => (
             <Reveal key={p.to} delay={i * 70}>
-              <Link
-                to={p.to}
-                className="panel lift group block h-full p-6 md:p-7"
-              >
-                <p className="eyebrow">{p.eyebrow}</p>
-                <h3 className="mt-3 flex items-center gap-2 text-xl font-semibold">
-                  {p.title}
-                  <span aria-hidden className="text-accent transition-transform duration-300 group-hover:translate-x-1">
-                    →
-                  </span>
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
-              </Link>
+              <TiltCard className="h-full">
+                <Link
+                  to={p.to}
+                  className="panel lift group block h-full p-6 md:p-7"
+                >
+                  <p className="eyebrow">{p.eyebrow}</p>
+                  <h3 className="mt-3 flex items-center gap-2 text-xl font-semibold">
+                    {p.title}
+                    <span aria-hidden className="text-accent transition-transform duration-300 group-hover:translate-x-1">
+                      →
+                    </span>
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
+                </Link>
+              </TiltCard>
             </Reveal>
           ))}
         </div>
@@ -72,20 +75,22 @@ export function HomeHighlights() {
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {featured.map((p, i) => (
             <Reveal key={p!.name} delay={i * 90}>
-              <article className="panel lift flex h-full flex-col p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="text-lg font-semibold">{p!.name}</h3>
-                  <Chip>{p!.status}</Chip>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p!.solution}</p>
-                <ul className="mt-5 flex flex-wrap gap-1.5">
-                  {p!.tags.map((t) => (
-                    <li key={t}>
-                      <Chip active>{t}</Chip>
-                    </li>
-                  ))}
-                </ul>
-              </article>
+              <TiltCard className="h-full">
+                <article className="panel lift flex h-full flex-col p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="text-lg font-semibold">{p!.name}</h3>
+                    <Chip>{p!.status}</Chip>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p!.solution}</p>
+                  <ul className="mt-5 flex flex-wrap gap-1.5">
+                    {p!.tags.map((t) => (
+                      <li key={t}>
+                        <Chip active>{t}</Chip>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              </TiltCard>
             </Reveal>
           ))}
         </div>

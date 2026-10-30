@@ -6,6 +6,7 @@ import { Navbar } from "@/components/portfolio/Navbar";
 import { Hero } from "@/components/portfolio/Hero";
 import { ImpactMetrics } from "@/components/portfolio/Metrics";
 import { HomeHighlights } from "@/components/portfolio/HomeHighlights";
+import { CursorGlow } from "@/components/portfolio/motion";
 import { BackToTop, Contact, Footer } from "@/components/portfolio/Contact";
 
 
@@ -72,6 +73,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
+      <CursorGlow />
       <Navbar />
       <main className="page-enter">
         <Hero cvHref={cvAsset.url} />
