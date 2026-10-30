@@ -37,8 +37,9 @@ export function Navbar() {
       <nav aria-label="Primary" className="shell flex h-16 items-center justify-between gap-4 md:h-18">
         <Link
           to="/"
-          className="font-display underline-grow text-[0.72rem] font-bold tracking-[0.24em] whitespace-nowrap transition-colors hover:text-accent sm:text-sm sm:tracking-[0.28em]"
+          className="font-display underline-grow flex items-center gap-2 text-[0.72rem] font-bold tracking-[0.24em] whitespace-nowrap transition-colors hover:text-accent sm:text-sm sm:tracking-[0.28em]"
         >
+          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent breathe" />
           SANGRAM SALGAR
         </Link>
 

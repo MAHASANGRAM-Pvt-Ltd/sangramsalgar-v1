@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import cvAsset from "@/assets/cv.asset.json";
 import { Navbar } from "./Navbar";
 import { BackToTop, Footer } from "./Contact";
+import { CursorGlow } from "./motion";
 import { Reveal } from "./primitives";
 
 export function PageShell({
@@ -17,6 +18,7 @@ export function PageShell({
 }) {
   return (
     <>
+      <CursorGlow />
       <Navbar />
       <main className="page-enter relative isolate overflow-hidden pt-28 md:pt-36">
         <div aria-hidden className="grid-lines grid-drift absolute inset-0 -z-20" />

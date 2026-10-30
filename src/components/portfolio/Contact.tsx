@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { PROFILE } from "@/lib/portfolio-data";
+import { LiveClock } from "./motion";
 import { ActionLink, Reveal, Section, SectionHeading } from "./primitives";
 
 const CHANNELS = [
@@ -133,8 +134,9 @@ export function Footer({ cvHref }: { cvHref: string }) {
           </a>
         </nav>
       </div>
-      <div className="shell mt-10 border-t border-border pt-6 text-xs text-muted-foreground">
-        © 2026 {PROFILE.name}. All rights reserved.
+      <div className="shell mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground">
+        <span>© 2026 {PROFILE.name}. All rights reserved.</span>
+        <LiveClock />
       </div>
     </footer>
   );

@@ -1,11 +1,21 @@
 import { PROFILE } from "@/lib/portfolio-data";
+import { ParticleField, Typewriter } from "./motion";
 import { ActionLink, Reveal } from "./primitives";
 
 const ORBIT = ["AI", "Agriculture", "Climate", "Governance"];
+const PHRASES = [
+  "AI for Agriculture.",
+  "Climate Resilience.",
+  "Digital Governance.",
+  "Technology for Social Impact.",
+];
 
 export function Hero({ cvHref }: { cvHref: string }) {
   return (
     <div id="top" className="relative isolate overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
+      <div aria-hidden className="absolute inset-0 -z-30 opacity-35">
+        <ParticleField />
+      </div>
       <div aria-hidden className="grid-lines grid-drift absolute inset-0 -z-20" />
       <div aria-hidden className="accent-glow glow-pulse absolute inset-x-0 top-0 -z-10 h-[36rem]" />
 
@@ -24,6 +34,12 @@ export function Hero({ cvHref }: { cvHref: string }) {
 
         <Reveal delay={160}>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">{PROFILE.sub}</p>
+        </Reveal>
+
+        <Reveal delay={200}>
+          <p className="mt-4 font-mono text-sm text-accent sm:text-base">
+            <Typewriter phrases={PHRASES} />
+          </p>
         </Reveal>
 
         <Reveal delay={220}>
