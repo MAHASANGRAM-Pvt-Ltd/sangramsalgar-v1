@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -55,6 +56,9 @@ const slugify = (s: string) =>
     .slice(0, 120);
 
 function BlogAdmin() {
+  const fetchPosts = useServerFn(listAllPosts);
+  const saveBlogPost = useServerFn(savePost);
+  const deleteBlogPost = useServerFn(deletePost);
   const [posts, setPosts] = useState<PostFull[]>([]);
   const [loading, setLoading] = useState(true);
   const [forbidden, setForbidden] = useState(false);
@@ -67,14 +71,14 @@ function BlogAdmin() {
     setLoading(true);
     setForbidden(false);
     try {
-      const res = await listAllPosts();
+      const res = await fetchPosts();
       setPosts(res.posts);
     } catch {
       setForbidden(true);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [fetchPosts]);
 
   useEffect(() => {
     void load();
@@ -121,7 +125,7 @@ function BlogAdmin() {
       published_at: draft.published_at,
     };
     try {
-      const res = await savePost({ data: payload });
+      const res = await saveBlogPost({ data: payload });
       if (res.ok) {
         setNotice({ ok: true, text: `Saved “${draft.title}” as ${draft.status}.` });
         setEditing(false);
@@ -139,7 +143,7 @@ function BlogAdmin() {
 
   const remove = async (p: PostFull) => {
     if (!window.confirm(`Delete “${p.title}”? This cannot be undone.`)) return;
-    const res = await deletePost({ data: { id: p.id } });
+    const res = await deleteBlogPost({ data: { id: p.id } });
     if (res.ok) {
       setNotice({ ok: true, text: "Post deleted." });
       await load();

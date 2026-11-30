@@ -117,6 +117,12 @@ export function Footer({ cvHref }: { cvHref: string }) {
           <Link to="/experience" className="hover:text-accent">
             Experience
           </Link>
+          <Link to="/speaking" className="hover:text-accent">
+            Speaking
+          </Link>
+          <Link to="/blog" className="hover:text-accent">
+            Blog
+          </Link>
           <Link to="/contact" className="hover:text-accent">
             Contact
           </Link>

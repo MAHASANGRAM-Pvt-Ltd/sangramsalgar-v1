@@ -5,6 +5,7 @@ import { listPublishedPosts } from "@/lib/blog.functions";
 import { PageShell } from "@/components/portfolio/PageShell";
 import { Chip, Reveal, Section, SectionHeading } from "@/components/portfolio/primitives";
 import { TiltCard } from "@/components/portfolio/motion";
+import { Button } from "@/components/ui/button";
 
 const TITLE = "Blog & Insights | Sangram Salgar — Articles on AI, Agriculture & Civic Tech";
 const DESCRIPTION =
@@ -47,8 +48,6 @@ export const Route = createFileRoute("/blog")({
   component: BlogPage,
 });
 
-const CATEGORIES = ["all", "article", "research", "speaking", "announcement"] as const;
-
 function formatDate(iso: string | null) {
   if (!iso) return "Draft";
   return new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric" }).format(new Date(iso));
@@ -56,7 +55,8 @@ function formatDate(iso: string | null) {
 
 function BlogPage() {
   const { data: posts } = useSuspenseQuery(postsQuery);
-  const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>("all");
+  const [filter, setFilter] = useState("all");
+  const categories = ["all", ...new Set(posts.map((post) => post.category))];
 
   const visible = posts.filter((p) => filter === "all" || p.category === filter);
 
@@ -68,21 +68,24 @@ function BlogPage() {
     >
       <Section id="posts" className="pt-6">
         <Reveal className="flex flex-wrap items-center gap-2">
-          {CATEGORIES.map((c) => (
-            <button
+          {categories.map((c) => (
+            <Button
               key={c}
               type="button"
+              variant="ghost"
+              size="sm"
+              aria-pressed={filter === c}
               onClick={() => setFilter(c)}
-              className={`rounded-full border px-4 py-1.5 text-xs font-medium capitalize transition-all duration-300 hover:-translate-y-0.5 ${
+              className={`rounded-full border px-4 text-xs font-medium capitalize transition-all duration-300 hover:-translate-y-0.5 ${
                 filter === c
                   ? "border-accent/60 bg-accent-soft text-accent"
                   : "border-border text-muted-foreground hover:border-accent/40 hover:text-accent"
               }`}
             >
-              {c}
-            </button>
+              {c === "all" ? "All topics" : c}
+            </Button>
           ))}
-          <span className="ml-auto font-mono text-xs text-muted-foreground">
+          <span aria-live="polite" aria-atomic="true" className="ml-auto font-mono text-xs text-muted-foreground">
             {visible.length} {visible.length === 1 ? "post" : "posts"}
           </span>
         </Reveal>
@@ -94,7 +97,7 @@ function BlogPage() {
         ) : (
           <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {visible.map((p, i) => (
-              <Reveal key={p.id} delay={i * 60} className="h-full">
+              <Reveal key={p.id} delay={i * 60} className="blog-card-enter h-full">
                 <TiltCard className="group h-full">
                   <Link
                     to="/blog/$slug"

@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { SPEAKING_ENGAGEMENTS, SPEAKING_SEO, SPEAKING_TOPICS, SPEAKING_WRITING } from "@/lib/portfolio-data";
 import { Chip, Reveal, Section, SectionHeading } from "./primitives";
 
@@ -96,6 +97,11 @@ export function SpeakingWriting() {
           </Reveal>
         ))}
       </ul>
+      <Reveal delay={140} className="mt-8">
+        <Link to="/blog" className="underline-grow inline-flex items-center gap-2 text-sm font-semibold text-accent">
+          Read the articles and speaking notes <span aria-hidden>→</span>
+        </Link>
+      </Reveal>
     </Section>
   );
 }

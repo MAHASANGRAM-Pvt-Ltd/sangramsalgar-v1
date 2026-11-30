@@ -8,4 +8,8 @@
 - [x] Footer: links to new pages
 - [x] public/sitemap.xml + robots.txt Sitemap line
 - [x] Verified: build OK, all routes 200, screenshots confirmed
-- [ ] Blog: publish articles & speaking talks (linked from Speaking page) — scope pending user answers
+- [x] Blog: add published starter articles and speaking talks; connect blog to navigation and Speaking page
+- [x] Blog: enable seeded agriculture category and live reading progress/filter interactions
+- [x] Publish animated site at sangramsalgar.lovable.app after preview and security checks
+- [ ] Grant blog-owner access — waiting for the user to confirm the owner email
+- [ ] Submit the refreshed sitemap in Google Search Console if the connected property allows it

@@ -706,3 +706,18 @@
   background-size: 260% 260%;
   animation: aurora-shift 18s ease-in-out infinite;
 }
+
+@keyframes blog-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility blog-card-enter {
+  animation: blog-card-enter 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}

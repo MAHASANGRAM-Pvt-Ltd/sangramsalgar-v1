@@ -4,7 +4,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
 
-export const POST_CATEGORIES = ["article", "research", "speaking", "announcement"] as const;
+export const POST_CATEGORIES = ["article", "agriculture", "research", "speaking", "announcement"] as const;
 
 export type PostSummary = {
   id: string;
@@ -61,7 +61,8 @@ export const listPublishedPosts = createServerFn({ method: "GET" }).handler(asyn
     .from("blog_posts")
     .select(publishedSelect)
     .eq("status", "published")
-    .order("published_at", { ascending: false, nullsFirst: false });
+    .order("published_at", { ascending: false, nullsFirst: false })
+    .limit(100);
   if (error) {
     console.error("listPublishedPosts failed:", error.message);
     return [] as PostSummary[];
@@ -188,7 +189,8 @@ export const listAllPosts = createServerFn({ method: "GET" })
     const { data, error } = await context.supabase
       .from("blog_posts")
       .select("id, slug, title, excerpt, category, tags, status, published_at, reading_minutes, content_md, created_at, updated_at")
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: false })
+      .limit(100);
     if (error) {
       console.error("listAllPosts failed:", error.message);
       throw new Error("Could not load posts");
