@@ -22,7 +22,25 @@ export const Route = createFileRoute("/blog_/$slug")({
   },
   head: (ctx) => {
     const post = ctx.match.loaderData as PostFull | undefined;
-    if (!post) return { meta: [{ title: "Post not found | Sangram Salgar" }] };
+    if (!post) {
+      const title = `Article not found: ${ctx.params.slug} | Sangram Salgar`;
+      const description = "This article is not available. Visit the Sangram Salgar blog to browse published articles and speaking updates.";
+      const url = `${SITE}/blog/${ctx.params.slug}`;
+      return {
+        meta: [
+          { title },
+          { name: "description", content: description },
+          { property: "og:title", content: title },
+          { property: "og:description", content: description },
+          { property: "og:type", content: "website" },
+          { property: "og:url", content: url },
+          { name: "twitter:card", content: "summary" },
+          { name: "twitter:title", content: title },
+          { name: "twitter:description", content: description },
+          { name: "robots", content: "noindex, nofollow" },
+        ],
+      };
+    }
     const title = `${post.title} | Sangram Salgar`;
     const description = post.excerpt || post.content_md.slice(0, 155);
     return {

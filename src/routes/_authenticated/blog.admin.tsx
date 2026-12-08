@@ -12,10 +12,20 @@ import {
 } from "@/lib/blog.functions";
 import { ThemeSwitcher } from "@/components/portfolio/ThemeSwitcher";
 
+const TITLE = "Blog Admin | Sangram Salgar";
+const DESCRIPTION = "Private workspace for Sangram Salgar to draft, edit, and publish portfolio articles and speaking updates.";
+
 export const Route = createFileRoute("/_authenticated/blog/admin")({
   head: () => ({
     meta: [
-      { title: "Blog Admin | Sangram Salgar" },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
