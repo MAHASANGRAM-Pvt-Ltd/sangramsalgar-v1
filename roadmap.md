@@ -10,6 +10,7 @@
 - [x] Verified: build OK, all routes 200, screenshots confirmed
 - [x] Blog: add published starter articles and speaking talks; connect blog to navigation and Speaking page
 - [x] Blog: enable seeded agriculture category and live reading progress/filter interactions
+- [ ] Standardize the visual system across the homepage and all existing pages while preserving current features
 - [x] Publish animated site at sangramsalgar.lovable.app after preview and security checks
 - [ ] Grant blog-owner access — email confirmed; the account must sign in once before access can be assigned
 - [x] Submit the refreshed sitemap to Google Search Console for the verified portfolio site
