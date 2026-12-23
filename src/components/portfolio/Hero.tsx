@@ -12,22 +12,22 @@ const PHRASES = [
 
 export function Hero({ cvHref }: { cvHref: string }) {
   return (
-    <div id="top" className="relative isolate overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
-      <div aria-hidden className="absolute inset-0 -z-30 opacity-35">
+    <div id="top" className="relative isolate overflow-hidden pt-28 pb-16 md:pt-36 md:pb-20">
+      <div aria-hidden className="absolute inset-0 -z-30 opacity-20">
         <ParticleField />
       </div>
-      <div aria-hidden className="grid-lines grid-drift absolute inset-0 -z-20" />
-      <div aria-hidden className="accent-glow glow-pulse absolute inset-x-0 top-0 -z-10 h-[36rem]" />
+      <div aria-hidden className="grid-lines absolute inset-0 -z-20" />
+      <div aria-hidden className="accent-glow absolute inset-x-0 top-0 -z-10 h-[30rem] opacity-70" />
 
       <div className="shell max-w-4xl">
         <Reveal>
-          <p className="eyebrow text-accent-soft-glow breathe">
+          <p className="eyebrow text-accent-soft-glow">
             {PROFILE.company} · Est. {PROFILE.founded}
           </p>
         </Reveal>
 
         <Reveal delay={80}>
-          <h1 className="text-prism mt-6 text-4xl leading-[1.05] font-semibold sm:text-5xl md:text-6xl lg:text-[4.1rem]">
+          <h1 className="text-prism mt-6 max-w-4xl text-4xl leading-[1.08] font-semibold sm:text-5xl md:text-6xl lg:text-[4rem]">
             Building Technology That Works for People.
           </h1>
         </Reveal>

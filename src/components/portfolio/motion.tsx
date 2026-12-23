@@ -196,8 +196,8 @@ export function TiltCard({ children, className = "" }: { children: ReactNode; cl
       const py = (e.clientY - rect.top) / rect.height;
       el.style.setProperty("--mx", `${px * 100}%`);
       el.style.setProperty("--my", `${py * 100}%`);
-      el.style.setProperty("--rx", `${(0.5 - py) * 5}deg`);
-      el.style.setProperty("--ry", `${(px - 0.5) * 6}deg`);
+      el.style.setProperty("--rx", `${(0.5 - py) * 1.5}deg`);
+      el.style.setProperty("--ry", `${(px - 0.5) * 2}deg`);
       el.dataset["tilt"] = "on";
     };
     const onLeave = () => {

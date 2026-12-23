@@ -31,26 +31,26 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "border-b border-border bg-background/85 backdrop-blur-xl" : "border-b border-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-xl transition-colors duration-300 ${
+        scrolled ? "shadow-sm" : "shadow-none"
       }`}
     >
-      <nav aria-label="Primary" className="shell flex h-16 items-center justify-between gap-4 md:h-18">
+      <nav aria-label="Primary" className="shell flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
         <Link
           to="/"
-          className="font-display underline-grow flex items-center gap-2 text-[0.72rem] font-bold tracking-[0.24em] whitespace-nowrap transition-colors hover:text-accent sm:text-sm sm:tracking-[0.28em]"
+          className="font-display flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] whitespace-nowrap transition-colors hover:text-accent sm:text-sm sm:tracking-[0.16em]"
         >
-          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent breathe" />
+          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent" />
           SANGRAM SALGAR
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center gap-0.5 lg:flex">
           {PAGES.map((item) => (
             <li key={item.to}>
               <Link
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
-                className="relative rounded-full px-3 py-2 text-[0.8rem] font-medium text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:bg-surface hover:text-foreground [&.active]:text-accent"
+                className="relative rounded-full px-3 py-2 text-[0.78rem] font-medium text-muted-foreground transition-colors duration-200 hover:bg-surface hover:text-foreground [&.active]:bg-surface [&.active]:text-accent"
               >
                 {item.label}
               </Link>
@@ -62,7 +62,7 @@ export function Navbar() {
           <ThemeSwitcher />
           <Link
             to="/contact"
-            className="hidden rounded-full bg-accent px-4 py-2 text-xs font-semibold text-accent-foreground transition-all hover:brightness-110 sm:inline-flex"
+            className="hidden rounded-full border border-accent/35 bg-accent-soft px-4 py-2 text-xs font-semibold text-accent transition-colors hover:border-accent/60 hover:bg-accent/15 sm:inline-flex"
           >
             Let's Connect
           </Link>
@@ -72,7 +72,7 @@ export function Navbar() {
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
-            className="flex size-10 flex-col items-center justify-center gap-[5px] rounded-full border border-border lg:hidden"
+            className="flex size-10 flex-col items-center justify-center gap-[5px] rounded-full border border-border transition-colors hover:bg-surface lg:hidden"
           >
             <span
               aria-hidden

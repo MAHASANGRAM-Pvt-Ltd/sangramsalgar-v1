@@ -100,7 +100,7 @@ export function Contact({ cvHref }: { cvHref: string }) {
 
 export function Footer({ cvHref }: { cvHref: string }) {
   return (
-    <footer className="hairline py-12">
+    <footer className="hairline py-10 md:py-12">
       <div className="shell grid gap-8 md:grid-cols-[1.2fr_0.8fr]">
         <div>
           <p className="font-display text-base font-semibold tracking-tight">{PROFILE.name}</p>
@@ -140,7 +140,7 @@ export function Footer({ cvHref }: { cvHref: string }) {
           </a>
         </nav>
       </div>
-      <div className="shell mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground">
+      <div className="shell mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5 text-xs text-muted-foreground">
         <span>© 2026 {PROFILE.name}. All rights reserved.</span>
         <LiveClock />
       </div>
