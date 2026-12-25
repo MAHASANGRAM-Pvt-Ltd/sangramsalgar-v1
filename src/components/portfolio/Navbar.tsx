@@ -31,7 +31,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-xl transition-colors duration-300 ${
+      className={`site-nav fixed inset-x-0 top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-xl transition-colors duration-300 ${
         scrolled ? "shadow-sm" : "shadow-none"
       }`}
     >
@@ -40,7 +40,7 @@ export function Navbar() {
           to="/"
           className="font-display flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] whitespace-nowrap transition-colors hover:text-accent sm:text-sm sm:tracking-[0.16em]"
         >
-          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent" />
+          <span aria-hidden className="site-brand-dot size-1.5 shrink-0 rounded-full bg-accent" />
           SANGRAM SALGAR
         </Link>
 
@@ -88,7 +88,7 @@ export function Navbar() {
 
       <div aria-hidden className="h-px w-full bg-transparent">
         <div
-          className="h-px origin-left bg-accent transition-transform duration-150"
+          className="site-scroll-progress h-px origin-left transition-transform duration-150"
           style={{ transform: `scaleX(${progress})` }}
         />
       </div>

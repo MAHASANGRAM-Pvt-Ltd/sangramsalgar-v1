@@ -181,7 +181,7 @@ export function ActionLink({
   external?: boolean;
 }) {
   const styles = {
-    primary: "bg-accent text-accent-foreground hover:brightness-105",
+    primary: "action-primary bg-accent text-accent-foreground hover:brightness-105",
     ghost: "border border-border-strong text-foreground hover:border-accent/60 hover:bg-surface",
     quiet: "text-muted-foreground hover:text-accent",
   }[variant];
